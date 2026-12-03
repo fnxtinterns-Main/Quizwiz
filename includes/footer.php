@@ -34,6 +34,7 @@ require_once __DIR__ . '/config.php';
                         <li><a href="/puzzles"><i class="fa-solid fa-puzzle-piece text-orange"></i> Brain Puzzles</a></li>
                         <li><a href="/ambassador"><i class="fa-solid fa-crown text-orange"></i> Campus Ambassador</a></li>
                         <li><a href="/quizzes"><i class="fa-solid fa-angle-right text-orange"></i> Quiz Categories</a></li>
+                        <li><a href="/Reward"><i class="fa-solid fa-gift text-orange"></i> Exclusive Rewards</a></li>
                         <li><a href="/rewards"><i class="fa-solid fa-trophy text-orange"></i> Prizes &amp; Scholarships</a></li>
                         <li><a href="/about"><i class="fa-solid fa-angle-right text-orange"></i> About Championships</a></li>
                         <li><a href="/enroll"><i class="fa-solid fa-angle-right text-orange"></i> Student Enrollment</a></li>

@@ -66,16 +66,19 @@ require_once __DIR__ . '/data/quizzes.php';
                 <div style="font-size: 3rem; margin-bottom: 12px;">🥇</div>
                 <div style="color: #B45309; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Grand Prize</div>
                 <h3 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 10px;">National Champion Trophy</h3>
+                <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: var(--radius-md); padding: 12px; margin-bottom: 16px; height: 170px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                    <img src="/assets/images/ps5-reward.webp" alt="Sony PlayStation 5 (PS5) 1TB" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px;" loading="lazy">
+                </div>
                 <div style="background: #FFFBEB; border: 1.5px solid #FDE68A; padding: 14px 16px; border-radius: var(--radius-md); margin-bottom: 16px;">
                     <div style="font-size: 1.2rem; font-weight: 800; color: #92400E; margin-bottom: 4px;">
-                        <i class="fa-solid fa-gamepad"></i> Sony PS5 with GTA 6
+                        <i class="fa-solid fa-gamepad"></i> Sony PS5 (1TB) with GTA 6
                     </div>
                     <div style="font-size: 1.05rem; font-weight: 700; color: #B45309;">
                         + ₹50,000 Academic Scholarship
                     </div>
                 </div>
                 <ul style="list-style: none; padding: 0; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
-                    <li><i class="fa-solid fa-check text-orange" style="margin-right: 8px;"></i> Brand New Sony PlayStation 5 Console + GTA 6 Game</li>
+                    <li><i class="fa-solid fa-check text-orange" style="margin-right: 8px;"></i> Brand New Sony PlayStation 5 (1TB) Console + GTA 6 Game</li>
                     <li><i class="fa-solid fa-check text-orange" style="margin-right: 8px;"></i> Official All India Champion Gold Trophy &amp; Gold Medal</li>
                     <li><i class="fa-solid fa-check text-orange" style="margin-right: 8px;"></i> ₹50,000 Direct Bank Transfer (DBT) Scholarship</li>
                     <li><i class="fa-solid fa-check text-orange" style="margin-right: 8px;"></i> Physical citation signed by National Academic Board</li>
@@ -86,14 +89,17 @@ require_once __DIR__ . '/data/quizzes.php';
                 </div>
             </div>
 
-            <!-- Rank 2 & 3 Card (Runners-Up) -->
+            <!-- Rank 2 Card (Runner-Up) -->
             <div class="form-card" style="border-top: 5px solid #3B82F6; background: linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%); box-shadow: var(--shadow-md); position: relative; overflow: hidden; display: flex; flex-direction: column;">
                 <div style="position: absolute; top: 12px; right: 12px; background: #EFF6FF; color: #1D4ED8; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; padding: 4px 10px; border-radius: var(--radius-full); border: 1px solid #BFDBFE;">
-                    Ranks 2 &amp; 3
+                    Rank 2 National
                 </div>
                 <div style="font-size: 3rem; margin-bottom: 12px;">🥈</div>
-                <div style="color: #1D4ED8; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Runners-Up</div>
-                <h3 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 10px;">National 2nd &amp; 3rd Honors</h3>
+                <div style="color: #1D4ED8; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">1st Runner-Up</div>
+                <h3 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 10px;">National 2nd Place Honor</h3>
+                <div style="background: #EFF6FF; border: 1px solid #DBEAFE; border-radius: var(--radius-md); padding: 12px; margin-bottom: 16px; height: 170px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                    <img src="/assets/images/hp-laptop-reward.webp" alt="HP Laptop" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px;" loading="lazy">
+                </div>
                 <div style="background: #EFF6FF; border: 1.5px solid #DBEAFE; padding: 14px 16px; border-radius: var(--radius-md); margin-bottom: 16px;">
                     <div style="font-size: 1.15rem; font-weight: 700; color: #1E40AF; margin-bottom: 4px;">
                         <i class="fa-solid fa-laptop"></i> HP Laptop / Apple iPad
@@ -107,6 +113,36 @@ require_once __DIR__ . '/data/quizzes.php';
                     <li><i class="fa-solid fa-check text-blue" style="margin-right: 8px;"></i> ₹25,000 Direct Scholarship Disbursal</li>
                     <li><i class="fa-solid fa-check text-blue" style="margin-right: 8px;"></i> National Runner-Up Physical Merit Certificate</li>
                     <li><i class="fa-solid fa-check text-blue" style="margin-right: 8px;"></i> Feature in QuizWiz National Wall of Fame</li>
+                </ul>
+                <div style="margin-top: auto;">
+                    <a href="/enroll" class="btn btn-outline-navy" style="width: 100%;">Enroll for Championship</a>
+                </div>
+            </div>
+
+            <!-- Rank 3 Card (Redmi 15A 5G) -->
+            <div class="form-card" style="border-top: 5px solid #FF6B00; background: linear-gradient(180deg, #FFF9F5 0%, #FFFFFF 100%); box-shadow: var(--shadow-md); position: relative; overflow: hidden; display: flex; flex-direction: column;">
+                <div style="position: absolute; top: 12px; right: 12px; background: #FFF7ED; color: #C2410C; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; padding: 4px 10px; border-radius: var(--radius-full); border: 1px solid #FDBA74;">
+                    Rank 3 National
+                </div>
+                <div style="font-size: 3rem; margin-bottom: 12px;">🥉</div>
+                <div style="color: #C2410C; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">2nd Runner-Up</div>
+                <h3 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 10px;">National 3rd Place Honor</h3>
+                <div style="background: #FFF7ED; border: 1px solid #FED7AA; border-radius: var(--radius-md); padding: 12px; margin-bottom: 16px; height: 170px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                    <img src="/assets/images/redmi-15a-reward.webp" alt="Redmi 15A 5G 4GB RAM 128GB Storage" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px;" loading="lazy">
+                </div>
+                <div style="background: #FFF7ED; border: 1.5px solid #FED7AA; padding: 14px 16px; border-radius: var(--radius-md); margin-bottom: 16px;">
+                    <div style="font-size: 1.15rem; font-weight: 700; color: #9A3412; margin-bottom: 4px;">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Redmi 15A 5G (4GB + 128GB)
+                    </div>
+                    <div style="font-size: 0.95rem; font-weight: 600; color: #C2410C;">
+                        32MP AI Dual Camera • 6300mAh Battery
+                    </div>
+                </div>
+                <ul style="list-style: none; padding: 0; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+                    <li><i class="fa-solid fa-check text-orange" style="margin-right: 8px;"></i> Brand New Redmi 15A 5G Smartphone (4GB RAM + 128GB, Black)</li>
+                    <li><i class="fa-solid fa-check text-orange" style="margin-right: 8px;"></i> Official Bronze Trophy &amp; National 3rd Place Medal</li>
+                    <li><i class="fa-solid fa-check text-orange" style="margin-right: 8px;"></i> National Runner-Up Physical Merit Certificate</li>
+                    <li><i class="fa-solid fa-check text-orange" style="margin-right: 8px;"></i> Feature in QuizWiz National Wall of Fame</li>
                 </ul>
                 <div style="margin-top: auto;">
                     <a href="/enroll" class="btn btn-outline-navy" style="width: 100%;">Enroll for Championship</a>

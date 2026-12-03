@@ -74,7 +74,7 @@ require_once __DIR__ . '/data/quizzes.php';
                         <i class="fa-solid fa-gamepad"></i> Sony PS5 (1TB) with GTA 6
                     </div>
                     <div style="font-size: 1.05rem; font-weight: 700; color: #B45309;">
-                        + ₹50,000 Academic Scholarship
+                        / ₹50,000 Academic Scholarship
                     </div>
                 </div>
                 <ul style="list-style: none; padding: 0; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
@@ -105,7 +105,7 @@ require_once __DIR__ . '/data/quizzes.php';
                         <i class="fa-solid fa-laptop"></i> HP Laptop / Apple iPad
                     </div>
                     <div style="font-size: 1.05rem; font-weight: 700; color: #2563EB;">
-                        + ₹25,000 Academic Scholarship
+                        / ₹25,000 Academic Scholarship
                     </div>
                 </div>
                 <ul style="list-style: none; padding: 0; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
@@ -162,7 +162,7 @@ require_once __DIR__ . '/data/quizzes.php';
                         <i class="fa-solid fa-clock"></i> Fastrack / Noise Smartwatch
                     </div>
                     <div style="font-size: 1.05rem; font-weight: 700; color: #059669;">
-                        + ₹10,000 Book &amp; STEM Grant
+                        / ₹10,000 Book &amp; STEM Grant
                     </div>
                 </div>
                 <ul style="list-style: none; padding: 0; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
@@ -189,7 +189,7 @@ require_once __DIR__ . '/data/quizzes.php';
                         <i class="fa-solid fa-award"></i> State Topper Shield &amp; Trophy
                     </div>
                     <div style="font-size: 1.05rem; font-weight: 700; color: #7C3AED;">
-                        + ₹5,000 State Merit Scholarship
+                        / ₹5,000 State Merit Scholarship
                     </div>
                 </div>
                 <ul style="list-style: none; padding: 0; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
@@ -257,7 +257,7 @@ require_once __DIR__ . '/data/quizzes.php';
                     <div style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border: 2px solid #F59E0B; border-radius: var(--radius-md); padding: 16px 12px; text-align: center;">
                         <div style="font-weight: 800; color: #92400E; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 4px;">Checkpoint 5</div>
                         <div style="font-weight: 800; color: #78350F; font-size: 0.95rem; margin-bottom: 6px;">Reach The Khazana!</div>
-                        <span style="font-size: 0.8rem; color: #92400E; font-weight: 600;">PS5 + GTA 6 + ₹50,000</span>
+                        <span style="font-size: 0.8rem; color: #92400E; font-weight: 600;">PS5 + GTA 6 / ₹50,000</span>
                     </div>
 
                 </div>
@@ -367,7 +367,7 @@ require_once __DIR__ . '/data/quizzes.php';
                     <div id="calcIcon" style="font-size: 2.8rem;">🎮</div>
                     <div>
                         <div id="calcTierName" style="font-size: 0.85rem; font-weight: 700; color: #D97706; text-transform: uppercase; letter-spacing: 0.05em;">Tier: All India Champion (Rank 1)</div>
-                        <h3 id="calcPrizeHead" style="margin: 0; font-size: 1.3rem; color: var(--primary);">Sony PS5 with GTA 6 + ₹50,000 Scholarship</h3>
+                        <h3 id="calcPrizeHead" style="margin: 0; font-size: 1.3rem; color: var(--primary);">Sony PS5 with GTA 6 / ₹50,000 Scholarship</h3>
                     </div>
                 </div>
                 <div id="calcDescription" style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
@@ -524,28 +524,28 @@ document.addEventListener('DOMContentLoaded', function() {
         rank1: {
             icon: '🎮',
             tier: 'Tier: All India Champion (Rank 1)',
-            prize: 'Sony PS5 with GTA 6 + ₹50,000 Academic Scholarship',
+            prize: 'Sony PS5 with GTA 6 / ₹50,000 Academic Scholarship',
             color: '#D97706',
             desc: 'Awarded to the student with the highest all-India aggregate score. Hand-delivered alongside the brand new Sony PlayStation 5 console + GTA 6 game, Gold Trophy, Gold Medal, and a lifetime citation of intellectual excellence.'
         },
         top3: {
             icon: '💻',
             tier: 'Tier: National Runners-Up (Ranks 2 & 3)',
-            prize: 'HP Laptop / Apple iPad + ₹25,000 Scholarship',
+            prize: 'HP Laptop / Apple iPad / ₹25,000 Scholarship',
             color: '#1D4ED8',
             desc: 'Awarded to the 2nd and 3rd rankers across India. Hand-delivered alongside the Silver Runner-Up Trophy, certificate of distinction, and direct scholarship bank transfer.'
         },
         top10: {
             icon: '⌚',
             tier: 'Tier: National Top 10 Merit Achievers (Ranks 4 to 10)',
-            prize: 'Fastrack / Noise Smartwatch + ₹10,000 Book & STEM Grant',
+            prize: 'Fastrack / Noise Smartwatch / ₹10,000 Book & STEM Grant',
             color: '#047857',
             desc: 'Awarded to students finishing in the top 10 nationwide. Includes the Bronze Merit Trophy, STEM Science Learning Kit, and 1-year complimentary VIP access to all test series.'
         },
         state: {
             icon: '🎖️',
             tier: 'Tier: State Toppers (28 States & 8 Union Territories)',
-            prize: 'State Topper Shield & Memento + ₹5,000 State Scholarship',
+            prize: 'State Topper Shield & Memento / ₹5,000 State Scholarship',
             color: '#6D28D9',
             desc: 'Recognizes the highest scorer from each individual State or Union Territory of India, ensuring regional excellence is celebrated alongside national ranks.'
         },

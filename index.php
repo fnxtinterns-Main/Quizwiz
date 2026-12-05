@@ -161,11 +161,11 @@ require_once __DIR__ . '/data/quizzes.php';
             <!-- Hero Interactive Mini-Quiz Teaser -->
             <div class="hero-visual">
                 <!-- Top National Prize Pill (Positioned completely at top of the block, moves on hover) -->
-                <div class="hero-badge-float hero-badge-top" title="Compete for Top National Prize: Sony PS5 with GTA 6 + ₹50,000 Scholarship">
+                <div class="hero-badge-float hero-badge-top" title="Compete for Top National Prize: Sony PS5 with GTA 6 / ₹50,000 Scholarship">
                     <span style="font-size: 1.35rem;">🎮</span>
                     <div>
                         <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Top National Prize</div>
-                        <div style="color: var(--primary); font-weight: 700; font-size: 0.85rem;">Sony PS5 with GTA 6 + ₹50,000</div>
+                        <div style="color: var(--primary); font-weight: 700; font-size: 0.85rem;">Sony PS5 with GTA 6 / ₹50,000</div>
                     </div>
                 </div>
 

@@ -32,15 +32,29 @@ define('PHONE_RAW', '+919801506511');
 define('WHATSAPP_NUMBER', '919801506511');
 define('WHATSAPP_URL', 'https://wa.me/919801506511?text=' . urlencode('Hello QuizWiz! I want to inquire about the All India Quiz Championship.'));
 
-// Active Official Mailboxes on Hostinger
+// Application Environment & Database (Loaded from .env)
+define('APP_ENV', getenv('APP_ENV') ?: ($_ENV['APP_ENV'] ?? 'production'));
+define('DB_HOST', getenv('DB_HOST') ?: ($_ENV['DB_HOST'] ?? '127.0.0.1'));
+define('DB_PORT', getenv('DB_PORT') ?: ($_ENV['DB_PORT'] ?? '3306'));
+define('DB_NAME', getenv('DB_NAME') ?: ($_ENV['DB_NAME'] ?? ''));
+define('DB_USER', getenv('DB_USER') ?: ($_ENV['DB_USER'] ?? ''));
+define('DB_PASS', getenv('DB_PASS') ?: ($_ENV['DB_PASS'] ?? ''));
+
+// Transactional Email Service (Brevo API — Loaded securely from .env)
+define('BREVO_API_KEY', getenv('BREVO_API_KEY') ?: ($_ENV['BREVO_API_KEY'] ?? ''));
+define('EMAIL_FROM', getenv('EMAIL_FROM') ?: ($_ENV['EMAIL_FROM'] ?? 'noreply@quizwiz.co.in'));
+define('EMAIL_FROM_NAME', getenv('EMAIL_FROM_NAME') ?: ($_ENV['EMAIL_FROM_NAME'] ?? 'QuizWiz'));
+
+// Cloudflare Turnstile Keys (Loaded securely from .env)
+define('TURNSTILE_SITE_KEY', getenv('TURNSTILE_SITE_KEY') ?: ($_ENV['TURNSTILE_SITE_KEY'] ?? ''));
+define('TURNSTILE_SECRET_KEY', getenv('TURNSTILE_SECRET_KEY') ?: ($_ENV['TURNSTILE_SECRET_KEY'] ?? ''));
+
+// Active Official Mailboxes
 define('EMAIL_CONNECT', getenv('SMTP_USER_CONNECT') ?: ($_ENV['SMTP_USER_CONNECT'] ?? 'connect@quizwiz.co.in'));
 define('EMAIL_SUPPORT', getenv('SMTP_USER_SUPPORT') ?: ($_ENV['SMTP_USER_SUPPORT'] ?? 'support@quizwiz.co.in'));
 define('EMAIL_CONTACT', EMAIL_SUPPORT);
 
-// Hostinger Authenticated SMTP Settings (Loaded securely from .env)
-define('SMTP_HOST', getenv('SMTP_HOST') ?: ($_ENV['SMTP_HOST'] ?? 'smtp.hostinger.com'));
-define('SMTP_PORT', (int)(getenv('SMTP_PORT') ?: ($_ENV['SMTP_PORT'] ?? 465)));
-define('SMTP_PASS', getenv('SMTP_PASS') ?: ($_ENV['SMTP_PASS'] ?? ''));
+require_once __DIR__ . '/security.php';
 
 define('ADDRESS_CITY', 'Ranchi, Jharkhand, India');
 define('PLAYSTORE_URL', 'https://play.google.com/store/apps/details?id=co.learnol.denlh');
@@ -62,13 +76,18 @@ function is_active_page(string $page_name, string $current_page): string {
     return ($page_name === $current_page) ? 'active' : '';
 }
 
-// Authenticated SMTP mail dispatcher via Hostinger (with native fallback)
-function send_quizwiz_mail(string $to, string $subject, string $messageHtml, string $fromEmail = EMAIL_SUPPORT, string $fromName = 'QuizWiz'): bool {
+// Transactional Email Dispatcher via Brevo REST API (HTML + Plain Text, no PHP mail() fallback)
+function send_quizwiz_mail(string $to, string $subject, string $messageHtml, string $replyToEmail = EMAIL_SUPPORT, string $fromName = EMAIL_FROM_NAME, string $messageText = ''): bool {
     if (empty($to) || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
         return false;
     }
 
-    $wrappedHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' . htmlspecialchars($subject) . '</title></head>'
+    if (BREVO_API_KEY === '') {
+        error_log('QuizWiz email skipped: BREVO_API_KEY is not configured in .env');
+        return false;
+    }
+
+    $wrappedHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . '</title></head>'
         . '<body style="margin:0;padding:24px;background:#F8FAFC;font-family:Arial,Helvetica,sans-serif;color:#1E293B;">'
         . '<div style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:12px;border:1px solid #E2E8F0;overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.05);">'
         . '<div style="background:#1B2559;padding:20px;text-align:center;">'
@@ -82,166 +101,79 @@ function send_quizwiz_mail(string $to, string $subject, string $messageHtml, str
         . '</div>'
         . '</div></body></html>';
 
-    // 1. Authenticated Direct SMTP Socket via Hostinger (smtp.hostinger.com:465 SSL)
-    $host = 'ssl://' . SMTP_HOST . ':' . SMTP_PORT;
-    $socket = @stream_socket_client($host, $errno, $errstr, 3);
-    if ($socket) {
-        stream_set_timeout($socket, 3);
-        $read = function() use ($socket) {
-            $data = '';
-            while ($line = fgets($socket)) {
-                $data .= $line;
-                if (substr($line, 3, 1) === ' ') break;
-            }
-            return $data;
-        };
-        $send = function($cmd) use ($socket) {
-            fputs($socket, $cmd . "\r\n");
-        };
-
-        $read();
-        $send("EHLO " . SMTP_HOST);
-        $read();
-        $send("AUTH LOGIN");
-        $read();
-        $send(base64_encode($fromEmail));
-        $read();
-        $send(base64_encode(SMTP_PASS));
-        $authRes = $read();
-
-        if (strpos($authRes, '235') !== false) {
-            $send("MAIL FROM:<{$fromEmail}>");
-            $read();
-            $send("RCPT TO:<{$to}>");
-            $read();
-            $send("DATA");
-            $read();
-
-            $headers = "MIME-Version: 1.0\r\n"
-                     . "Content-Type: text/html; charset=UTF-8\r\n"
-                     . "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <{$fromEmail}>\r\n"
-                     . "To: <{$to}>\r\n"
-                     . "Reply-To: <{$fromEmail}>\r\n"
-                     . "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\n"
-                     . "Date: " . date('r') . "\r\n"
-                     . "X-Mailer: QuizWiz-SMTP/1.0\r\n";
-
-            $send($headers . "\r\n" . $wrappedHtml . "\r\n.");
-            $dataRes = $read();
-            $send("QUIT");
-            fclose($socket);
-
-            if (strpos($dataRes, '250') !== false) {
-                return true;
-            }
-        } else {
-            fclose($socket);
-        }
+    if ($messageText === '') {
+        $plain = preg_replace('/<br\s*\/?>/i', "\n", $messageHtml);
+        $plain = preg_replace('/<\/(p|div|h[1-6]|li|tr)>/i', "\n", (string)$plain);
+        $plain = html_entity_decode(strip_tags((string)$plain), ENT_QUOTES, 'UTF-8');
+        $plain = trim((string)preg_replace("/\n{3,}/", "\n\n", $plain));
+        $messageText = $plain . "\n\n--\nQuizWiz — All India Quiz Championships\nHelpline: +91 98015 06511 | Ranchi, Jharkhand, India";
     }
 
-    // 2. Fallback to native PHP mail() if external socket is blocked
-    $fallbackHeaders = [
-        'MIME-Version: 1.0',
-        'Content-type: text/html; charset=UTF-8',
-        'From: ' . $fromName . ' <' . $fromEmail . '>',
-        'Reply-To: ' . $fromEmail,
-        'X-Mailer: PHP/' . phpversion()
+    $payload = [
+        'sender' => [
+            'name' => $fromName !== '' ? $fromName : EMAIL_FROM_NAME,
+            'email' => EMAIL_FROM,
+        ],
+        'to' => [
+            ['email' => $to],
+        ],
+        'subject' => $subject,
+        'htmlContent' => $wrappedHtml,
+        'textContent' => $messageText,
     ];
-    return @mail($to, $subject, $wrappedHtml, implode("\r\n", $fallbackHeaders));
+
+    if (filter_var($replyToEmail, FILTER_VALIDATE_EMAIL)) {
+        $payload['replyTo'] = ['email' => $replyToEmail];
+    }
+
+    $jsonPayload = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    if (!is_string($jsonPayload)) {
+        return false;
+    }
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $jsonPayload,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 8,
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_HTTPHEADER => [
+                'accept: application/json',
+                'content-type: application/json',
+                'api-key: ' . BREVO_API_KEY,
+            ],
+        ]);
+        $response = curl_exec($ch);
+        $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curlErr = curl_error($ch);
+        curl_close($ch);
+
+        if ($httpCode >= 200 && $httpCode < 300) {
+            return true;
+        }
+        error_log("QuizWiz Brevo API error (HTTP {$httpCode}): {$curlErr} {$response}");
+        return false;
+    }
+
+    error_log('QuizWiz Brevo API error: cURL extension is required.');
+    return false;
 }
 
 /**
- * Send multiple emails over a single SMTP socket handshake
- * Drastically cuts user wait time on forms sending both admin alert and student confirmation.
+ * Send multiple transactional emails via Brevo REST API.
  */
 function send_quizwiz_batch_mail(array $messages): array {
     $results = [];
-    if (empty($messages)) return $results;
-
-    $host = 'ssl://' . SMTP_HOST . ':' . SMTP_PORT;
-    $socket = @stream_socket_client($host, $errno, $errstr, 4);
-
-    if ($socket) {
-        stream_set_timeout($socket, 4);
-        $read = function() use ($socket) {
-            $data = '';
-            while ($line = fgets($socket)) {
-                $data .= $line;
-                if (substr($line, 3, 1) === ' ') break;
-            }
-            return $data;
-        };
-        $send = function($cmd) use ($socket) {
-            fputs($socket, $cmd . "\r\n");
-        };
-
-        $read();
-        $send("EHLO " . SMTP_HOST);
-        $read();
-        $send("AUTH LOGIN");
-        $read();
-        $firstFrom = $messages[0]['fromEmail'] ?? EMAIL_SUPPORT;
-        $send(base64_encode($firstFrom));
-        $read();
-        $send(base64_encode(SMTP_PASS));
-        $authRes = $read();
-
-        if (strpos($authRes, '235') !== false) {
-            foreach ($messages as $idx => $msg) {
-                $to = $msg['to'];
-                $subject = $msg['subject'];
-                $fromEmail = $msg['fromEmail'] ?? $firstFrom;
-                $fromName = $msg['fromName'] ?? SITE_NAME;
-                
-                $wrappedHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' . htmlspecialchars($subject) . '</title></head>'
-                    . '<body style="margin:0;padding:24px;background:#F8FAFC;font-family:Arial,Helvetica,sans-serif;color:#1E293B;">'
-                    . '<div style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:12px;border:1px solid #E2E8F0;overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.05);">'
-                    . '<div style="background:#1B2559;padding:20px;text-align:center;">'
-                    . '<img src="https://quizwiz.co.in/assets/images/logo.png" alt="QuizWiz Logo" style="height:36px;width:auto;display:inline-block;">'
-                    . '</div>'
-                    . '<div style="padding:28px 24px;line-height:1.6;font-size:15px;">' . ($msg['messageHtml'] ?? '') . '</div>'
-                    . '<div style="background:#F1F5F9;padding:16px 24px;text-align:center;font-size:12px;color:#64748B;border-top:1px solid #E2E8F0;">'
-                    . 'QuizWiz — All India Quiz Championships<br>Helpline: +91 98015 06511 | Ranchi, Jharkhand, India'
-                    . '</div></div></body></html>';
-
-                $send("RSET");
-                $read();
-                $send("MAIL FROM:<{$fromEmail}>");
-                $read();
-                $send("RCPT TO:<{$to}>");
-                $read();
-                $send("DATA");
-                $read();
-
-                $headers = "MIME-Version: 1.0\r\n"
-                         . "Content-Type: text/html; charset=UTF-8\r\n"
-                         . "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <{$fromEmail}>\r\n"
-                         . "To: <{$to}>\r\n"
-                         . "Reply-To: <{$fromEmail}>\r\n"
-                         . "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\n"
-                         . "Date: " . date('r') . "\r\n"
-                         . "X-Mailer: QuizWiz-SMTP/1.0\r\n";
-
-                $send($headers . "\r\n" . $wrappedHtml . "\r\n.");
-                $dataRes = $read();
-                $results[$idx] = (strpos($dataRes, '250') !== false);
-            }
-            $send("QUIT");
-            fclose($socket);
-            return $results;
-        } else {
-            fclose($socket);
-        }
-    }
-
-    // Fallback: send individually using existing function
     foreach ($messages as $idx => $msg) {
         $results[$idx] = send_quizwiz_mail(
-            $msg['to'],
-            $msg['subject'],
-            $msg['messageHtml'],
-            $msg['fromEmail'] ?? EMAIL_SUPPORT,
-            $msg['fromName'] ?? SITE_NAME
+            (string)($msg['to'] ?? ''),
+            (string)($msg['subject'] ?? ''),
+            (string)($msg['messageHtml'] ?? ''),
+            (string)($msg['fromEmail'] ?? EMAIL_SUPPORT),
+            (string)($msg['fromName'] ?? EMAIL_FROM_NAME),
+            (string)($msg['messageText'] ?? '')
         );
     }
     return $results;

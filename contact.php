@@ -14,15 +14,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $is_bot = !empty($honeypot) || ($form_time > 0 && (time() - $form_time) < 2);
 
     $sender_name = trim($_POST['name'] ?? '');
-    $sender_email = trim($_POST['email'] ?? '');
+    $sender_email = normalize_email((string)($_POST['email'] ?? ''));
     $sender_phone = trim($_POST['phone'] ?? '');
     $sender_msg = trim($_POST['message'] ?? '');
     $safe_sender = htmlspecialchars($sender_name, ENT_QUOTES, 'UTF-8');
 
     if ($is_bot) {
+        log_bot_attempt('contact', !empty($honeypot) ? 'honeypot_filled' : 'submitted_too_fast', ['email' => $sender_email]);
         $feedback = "Thank you, {$safe_sender}. Your message has been received!";
-    } elseif (!filter_var($sender_email, FILTER_VALIDATE_EMAIL)) {
-        $form_error = 'Please enter a valid email address so we can respond to your message.';
+    } elseif (!check_rate_limit('contact', 4, 60)) {
+        log_bot_attempt('contact', 'rate_limit_exceeded', ['email' => $sender_email]);
+        http_response_code(429);
+        $form_error = 'Too many contact requests. Please wait a minute before trying again.';
+    } elseif (!verify_turnstile_token((string)($_POST['cf-turnstile-response'] ?? ''))) {
+        log_bot_attempt('contact', 'turnstile_failed', ['email' => $sender_email]);
+        $form_error = 'Security verification failed. Please complete the CAPTCHA and try again.';
+    } elseif (is_disposable_or_fake_email($sender_email)) {
+        log_bot_attempt('contact', 'invalid_or_disposable_email', ['email' => $sender_email]);
+        $form_error = 'Please enter a valid personal or school email address so we can respond to your message.';
+    } elseif (contains_spam_url($sender_msg) || contains_spam_url($sender_name)) {
+        log_bot_attempt('contact', 'spam_url_detected', ['email' => $sender_email]);
+        $form_error = 'Links and URLs are not allowed in contact messages. Please describe your question in plain text.';
     } else {
         record_quizwiz_lead('general_inquiry', [
             'name' => $sender_name,
@@ -31,35 +43,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             'message_or_statement' => $sender_msg
         ]);
 
-        // 1. Alert internal support team
+        // Notify internal helpdesk inbox ONLY (no auto-reply to submitted address to prevent bounces)
         $internalMsg = "<h3 style='color:#1B2559;'>New Contact Inquiry</h3>"
             . "<p><strong>Name:</strong> {$safe_sender}</p>"
-            . "<p><strong>Email:</strong> " . htmlspecialchars($sender_email) . "</p>"
-            . "<p><strong>Phone:</strong> " . htmlspecialchars($sender_phone) . "</p>"
-            . "<p><strong>Message:</strong><br>" . nl2br(htmlspecialchars($sender_msg)) . "</p>"
+            . "<p><strong>Email:</strong> " . htmlspecialchars($sender_email, ENT_QUOTES, 'UTF-8') . "</p>"
+            . "<p><strong>Phone:</strong> " . htmlspecialchars($sender_phone, ENT_QUOTES, 'UTF-8') . "</p>"
+            . "<p><strong>Message:</strong><br>" . nl2br(htmlspecialchars($sender_msg, ENT_QUOTES, 'UTF-8')) . "</p>"
             . "<p style='font-size:12px;color:#64748B;'>Submitted via quizwiz.co.in/contact on " . date('d M Y, h:i A') . "</p>";
-        send_quizwiz_mail(EMAIL_SUPPORT, "New Contact Inquiry from {$sender_name}", $internalMsg, EMAIL_SUPPORT, 'QuizWiz Helpdesk');
+        send_quizwiz_mail(EMAIL_SUPPORT, "New Contact Inquiry from {$sender_name}", $internalMsg, $sender_email, 'QuizWiz Helpdesk');
 
-        // 2. Auto-reply confirmation to sender from support@quizwiz.co.in
-        if (!empty($sender_email) && filter_var($sender_email, FILTER_VALIDATE_EMAIL)) {
-            $replyMsg = "<h2 style='color:#1B2559;margin-top:0;'>We Received Your Message, {$safe_sender}!</h2>"
-                . "<p>Thank you for reaching out to QuizWiz. Our support team has successfully received your inquiry.</p>"
-                . "<p>A support coordinator is looking into your message and will respond to you shortly via email or phone/WhatsApp (<strong>" . htmlspecialchars($sender_phone) . "</strong>).</p>"
-                . "<div style='background:#F8FAFC;border:1px solid #E2E8F0;padding:12px 16px;border-radius:6px;margin:16px 0;font-size:13px;'>"
-                . "<strong>Summary of your message:</strong><br>" . nl2br(htmlspecialchars($sender_msg))
-                . "</div>"
-                . "<p>If you need urgent assistance, you can also reach us directly on WhatsApp at +91 98015 06511.</p>"
-                . "<p>Warm regards,<br><strong>QuizWiz Support Team</strong><br><a href='mailto:support@quizwiz.co.in'>support@quizwiz.co.in</a></p>";
-            $confirmation_sent = send_quizwiz_mail($sender_email, 'We have received your message | QuizWiz Support', $replyMsg, EMAIL_SUPPORT, 'QuizWiz Support Team');
-        } else {
-            $confirmation_sent = false;
-        }
-
-        $feedback = "Thank you, {$safe_sender}. Your message has been received. ";
-        $feedback .= $confirmation_sent
-            ? "A confirmation has been sent to {$sender_email}. "
-            : "We could not send a confirmation to {$sender_email}; our team will still respond to your inquiry. ";
-        $feedback .= "Our support coordinator will get in touch with you shortly!";
+        $feedback = "Thank you, {$safe_sender}. Your message has been received. Our support coordinator will get in touch with you shortly!";
     }
 }
 ?>
@@ -160,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                         </div>
                     <?php endif; ?>
 
-                    <form action="/contact" method="POST">
+                    <form action="/contact" method="POST" data-lock-submit="true">
                         <input type="hidden" name="action" value="send_inquiry">
                         <input type="hidden" name="form_time" value="<?php echo time(); ?>">
                         <input type="text" name="website_url" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off">
@@ -185,7 +178,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                             <textarea id="c_msg" name="message" class="form-control" rows="4" placeholder="How can we help you?" required></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        <?php if (TURNSTILE_SITE_KEY !== ''): ?>
+                            <div class="form-group">
+                                <div class="cf-turnstile" data-sitekey="<?php echo htmlspecialchars(TURNSTILE_SITE_KEY, ENT_QUOTES, 'UTF-8'); ?>"></div>
+                            </div>
+                        <?php endif; ?>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" data-loading-text="Please wait...">
                             <i class="fa-solid fa-paper-plane"></i> Send Message
                         </button>
                     </form>
@@ -195,6 +194,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     </div>
 </section>
 
+<?php if (TURNSTILE_SITE_KEY !== ''): ?>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<?php endif; ?>
 <?php require __DIR__ . '/includes/app-download-qr.php'; ?>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

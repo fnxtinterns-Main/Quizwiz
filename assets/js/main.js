@@ -248,4 +248,116 @@ document.addEventListener('DOMContentLoaded', () => {
             renderQuestion();
         });
     }
+
+    // -------------------------------------------------------------------------
+    // 4. Prevent Double Submission & Handle Registration AJAX (HTTP 409)
+    // -------------------------------------------------------------------------
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function setButtonLoading(btn, isLoading) {
+        if (!btn) return;
+        if (isLoading) {
+            if (!btn.dataset.originalHtml) {
+                btn.dataset.originalHtml = btn.innerHTML;
+            }
+            const loadingText = btn.dataset.loadingText || 'Please wait...';
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + loadingText;
+        } else {
+            btn.disabled = false;
+            if (btn.dataset.originalHtml) {
+                btn.innerHTML = btn.dataset.originalHtml;
+            }
+        }
+    }
+
+    document.querySelectorAll('form[data-lock-submit="true"]').forEach(form => {
+        if (form.dataset.ajaxRegister === 'true') {
+            return; // Handled below with fetch + re-enable in finally
+        }
+        form.addEventListener('submit', (e) => {
+            if (form.dataset.submitting === 'true') {
+                e.preventDefault();
+                return;
+            }
+            form.dataset.submitting = 'true';
+            const btn = form.querySelector('button[type="submit"], input[type="submit"]');
+            setButtonLoading(btn, true);
+        });
+    });
+
+    const enrollForm = document.getElementById('enrollForm');
+    if (enrollForm && enrollForm.dataset.ajaxRegister === 'true') {
+        const feedbackEl = document.getElementById('enrollAjaxFeedback');
+        enrollForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (enrollForm.dataset.submitting === 'true') {
+                return;
+            }
+
+            const btn = enrollForm.querySelector('button[type="submit"], input[type="submit"]');
+            enrollForm.dataset.submitting = 'true';
+            setButtonLoading(btn, true);
+
+            if (feedbackEl) {
+                feedbackEl.style.display = 'none';
+                feedbackEl.innerHTML = '';
+            }
+
+            try {
+                const formData = new FormData(enrollForm);
+                const res = await fetch('/api/register.php', {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                const data = await res.json().catch(() => ({ ok: false, message: 'Unexpected server response.' }));
+
+                if (feedbackEl) {
+                    feedbackEl.style.display = 'block';
+                    if (res.ok && data.ok) {
+                        feedbackEl.innerHTML =
+                            '<div style="background:#ECFDF5;border:1.5px solid #10B981;color:#065F46;padding:16px;border-radius:var(--radius-md);">' +
+                            '<i class="fa-solid fa-circle-check" style="font-size:1.2rem;margin-right:8px;"></i>' +
+                            escapeHtml(data.message || 'Registration successful!') +
+                            '</div>';
+                        enrollForm.reset();
+                    } else {
+                        const loginBtn = (res.status === 409 && data.login_url)
+                            ? '<div style="margin-top:12px;"><a href="' + escapeHtml(data.login_url) + '" class="btn btn-primary btn-sm"><i class="fa-solid fa-right-to-bracket"></i> Go to Login</a></div>'
+                            : '';
+                        feedbackEl.innerHTML =
+                            '<div style="background:#FEF2F2;border:1.5px solid #EF4444;color:#991B1B;padding:16px;border-radius:var(--radius-md);">' +
+                            '<i class="fa-solid fa-triangle-exclamation" style="font-size:1.2rem;margin-right:8px;"></i>' +
+                            escapeHtml(data.message || 'Could not complete registration.') +
+                            loginBtn +
+                            '</div>';
+                    }
+                    feedbackEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            } catch (err) {
+                if (feedbackEl) {
+                    feedbackEl.style.display = 'block';
+                    feedbackEl.innerHTML =
+                        '<div style="background:#FEF2F2;border:1.5px solid #EF4444;color:#991B1B;padding:16px;border-radius:var(--radius-md);">' +
+                        '<i class="fa-solid fa-triangle-exclamation" style="font-size:1.2rem;margin-right:8px;"></i>' +
+                        'Network error. Please check your connection and try again.' +
+                        '</div>';
+                }
+            } finally {
+                enrollForm.dataset.submitting = 'false';
+                setButtonLoading(btn, false);
+                if (window.turnstile && typeof window.turnstile.reset === 'function') {
+                    try { window.turnstile.reset(); } catch (_) {}
+                }
+            }
+        });
+    }
 });

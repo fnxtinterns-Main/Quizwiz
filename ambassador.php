@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     if ($raw_phone === '') {
         $raw_phone = trim($_POST['phone'] ?? '');
     }
-    $raw_email = trim($_POST['email'] ?? '');
+    $raw_email = normalize_email((string)($_POST['email'] ?? ''));
     $raw_class = trim($_POST['student_class'] ?? '');
     $raw_paid_program = trim($_POST['paid_program'] ?? '');
     $raw_enrollment_id = trim($_POST['enrollment_id'] ?? '');
@@ -34,12 +34,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $raw_past_roles = trim($_POST['past_roles'] ?? '');
 
     if ($is_bot) {
+        log_bot_attempt('ambassador', !empty($honeypot) ? 'honeypot_filled' : 'submitted_too_fast', ['email' => $raw_email]);
         $applicant_name = htmlspecialchars($raw_name, ENT_QUOTES, 'UTF-8');
         $school_name = htmlspecialchars($raw_school, ENT_QUOTES, 'UTF-8');
         $submitted = true;
+    } elseif (!check_rate_limit('ambassador', 4, 60)) {
+        log_bot_attempt('ambassador', 'rate_limit_exceeded', ['email' => $raw_email]);
+        http_response_code(429);
+        $submission_error = 'Too many application attempts. Please wait a minute and try again.';
+    } elseif (!verify_turnstile_token((string)($_POST['cf-turnstile-response'] ?? ''))) {
+        log_bot_attempt('ambassador', 'turnstile_failed', ['email' => $raw_email]);
+        $submission_error = 'Security verification failed. Please complete the CAPTCHA and try again.';
     } else {
-        if (!filter_var($raw_email, FILTER_VALIDATE_EMAIL)) {
-            $submission_error = 'Please enter a valid email address so we can send your application acknowledgment.';
+        if (is_disposable_or_fake_email($raw_email)) {
+            log_bot_attempt('ambassador', 'invalid_or_disposable_email', ['email' => $raw_email]);
+            $submission_error = 'Please enter a valid personal or school email address so we can send your application acknowledgment.';
         } elseif (!$eligibility_confirmed || $raw_paid_program === '') {
             $submission_error = 'Please confirm your program selection and eligibility acknowledgment before submitting.';
         } else {
@@ -322,7 +331,7 @@ $submission_token = bin2hex(random_bytes(32));
                     </div>
                 <?php endif; ?>
 
-                <form action="/ambassador#applyForm" method="POST">
+                <form action="/ambassador#applyForm" method="POST" data-lock-submit="true">
                     <input type="hidden" name="action" value="apply_ambassador">
                     <input type="hidden" name="submission_token" value="<?php echo htmlspecialchars($submission_token, ENT_QUOTES, 'UTF-8'); ?>">
                     <input type="hidden" name="form_time" value="<?php echo time(); ?>">
@@ -419,10 +428,19 @@ $submission_token = bin2hex(random_bytes(32));
                         </label>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 16px;">
+                    <?php if (TURNSTILE_SITE_KEY !== ''): ?>
+                        <div class="form-group" style="margin-top: 14px;">
+                            <div class="cf-turnstile" data-sitekey="<?php echo htmlspecialchars(TURNSTILE_SITE_KEY, ENT_QUOTES, 'UTF-8'); ?>"></div>
+                        </div>
+                    <?php endif; ?>
+
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 16px;" data-loading-text="Please wait...">
                         <i class="fa-solid fa-crown"></i> Submit Ambassador Application
                     </button>
                 </form>
+                <?php if (TURNSTILE_SITE_KEY !== ''): ?>
+                    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                <?php endif; ?>
             <?php endif; ?>
 
         </div>

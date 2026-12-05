@@ -67,28 +67,28 @@ $top_champions = [
 $championship_prizes = [
     [
         'title' => '1st National Rank',
-        'reward' => 'Sony PlayStation 5 (PS5) with GTA 6 + ₹50,000 Scholarship',
+        'reward' => 'Sony PlayStation 5 (PS5) with GTA 6 / ₹50,000 Scholarship',
         'tier' => 'National 1st Prize',
         'icon' => 'fa-gamepad',
         'color' => '#F59E0B'
     ],
     [
         'title' => '2nd & 3rd National Ranks',
-        'reward' => 'Apple iPad / Tablet + ₹25,000 Scholarship',
+        'reward' => 'Apple iPad / Tablet / ₹25,000 Scholarship',
         'tier' => 'National 2nd & 3rd Prize',
         'icon' => 'fa-tablet-screen-button',
         'color' => '#3B82F6'
     ],
     [
         'title' => 'Top 10 State Rankers',
-        'reward' => 'Smart Watches + STEM Science Kits',
+        'reward' => 'Smart Watches / STEM Science Kits',
         'tier' => 'State Honors',
         'icon' => 'fa-microchip',
         'color' => '#10B981'
     ],
     [
         'title' => 'All Qualifying Participants',
-        'reward' => 'National Merit Certificate + Detailed Score Report',
+        'reward' => 'National Merit Certificate / Detailed Score Report',
         'tier' => 'Merit Recognition',
         'icon' => 'fa-certificate',
         'color' => '#8B5CF6'

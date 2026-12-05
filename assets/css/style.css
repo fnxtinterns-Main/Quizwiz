@@ -1817,9 +1817,13 @@ p.lead {
   }
 
   /* Fullscreen promo banners on mobile */
+  .section-fullscreen,
   .banner-promo {
     width: 100% !important;
     max-width: 100% !important;
+    position: relative !important;
+    left: 0 !important;
+    right: 0 !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
     padding-left: 0 !important;

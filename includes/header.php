@@ -115,6 +115,10 @@ $structured_data = [
         </script>
     <?php endif; ?>
 
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1340559288876516"
+         crossorigin="anonymous"></script>
+
     <!-- Performance Preloads & Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

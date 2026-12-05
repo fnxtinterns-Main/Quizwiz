@@ -2063,3 +2063,35 @@ p.lead {
   .banner-carousel-arrow.prev { left: 8px !important; }
   .banner-carousel-arrow.next { right: 8px !important; }
 }
+
+/* ==========================================================================
+   Mobile Layout Safeguards (AdSense Auto Ads & Turnstile Containment)
+   ========================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+ins.adsbygoogle,
+.google-auto-placed {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.cf-turnstile,
+.cf-turnstile iframe {
+  max-width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  main,
+  .section,
+  .form-card,
+  .hero-grid,
+  .prize-grid,
+  .form-row-grid {
+    max-width: 100%;
+    min-width: 0;
+  }
+}

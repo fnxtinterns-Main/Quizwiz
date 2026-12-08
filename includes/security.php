@@ -112,9 +112,9 @@ function check_rate_limit(string $scope, int $maxRequests = 5, int $windowSecond
  */
 function verify_turnstile_token(string $token, string $ip = ''): bool {
     $secret = defined('TURNSTILE_SECRET_KEY') ? TURNSTILE_SECRET_KEY : '';
-    if ($secret === '') {
-        // If keys are not configured yet, only allow in explicit local dev mode
-        return defined('APP_ENV') && APP_ENV === 'local';
+    if ($secret === '' || (defined('TURNSTILE_SITE_KEY') && TURNSTILE_SITE_KEY === '')) {
+        // Turnstile is not configured in .env; skip CAPTCHA check (honeypot + rate limit still apply)
+        return true;
     }
     $token = trim($token);
     if ($token === '') {

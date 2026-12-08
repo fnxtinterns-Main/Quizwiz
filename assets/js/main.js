@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 const formData = new FormData(enrollForm);
-                const res = await fetch('/api/register.php', {
+                const res = await fetch('/api/register', {
                     method: 'POST',
                     body: formData,
                     headers: { 'Accept': 'application/json' }

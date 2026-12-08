@@ -360,4 +360,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Optimistic UI for standard POST forms (ambassador, contact)
+    document.querySelectorAll('form[method="POST"]:not(#enrollForm)').forEach(form => {
+        form.addEventListener('submit', function() {
+            const btn = this.querySelector('button[type="submit"]');
+            if (btn && !btn.disabled) {
+                btn.disabled = true;
+                btn.style.opacity = '0.85';
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+            }
+        });
+    });
 });

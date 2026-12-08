@@ -191,7 +191,7 @@ $structured_data = [
     <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
         <div class="mobile-drawer-header">
             <div style="background: #FFFFFF; padding: 4px 8px; border-radius: 8px;">
-                <img src="/assets/images/logo.png" alt="QuizWiz Logo" style="height: 34px;">
+                <img src="/assets/images/logo.png" alt="QuizWiz Logo" loading="lazy" width="120" height="34" style="height: 34px; width: auto;">
             </div>
             <button id="closeDrawerBtn" class="mobile-menu-btn" style="border: none;" aria-label="Close Navigation Menu">
                 <i class="fa-solid fa-xmark"></i>

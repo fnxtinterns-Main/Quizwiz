@@ -1,4 +1,11 @@
 <?php
+header('Link: </llms.txt>; rel="alternate"; type="text/markdown"');
+if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'text/markdown') !== false && file_exists(__DIR__ . '/llms.txt')) {
+    header('Content-Type: text/markdown; charset=utf-8');
+    readfile(__DIR__ . '/llms.txt');
+    exit;
+}
+
 $current_page = 'home';
 $page_title = 'Online Quiz Competition | All India Championships';
 $page_desc = 'Explore QuizWiz daily quizzes and online championships for students in India. Practice science, math, general knowledge, history, and reasoning.';

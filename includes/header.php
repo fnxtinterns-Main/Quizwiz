@@ -34,6 +34,13 @@ $structured_data = [
             '@id' => SITE_ORIGIN . '/#organization',
             'name' => SITE_NAME,
             'url' => SITE_ORIGIN . '/',
+            'telephone' => PHONE_RAW,
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Ranchi',
+                'addressRegion' => 'Jharkhand',
+                'addressCountry' => 'IN',
+            ],
             'logo' => [
                 '@type' => 'ImageObject',
                 'url' => SITE_ORIGIN . '/assets/images/logo.png',

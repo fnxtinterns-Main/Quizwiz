@@ -310,4 +310,41 @@ function record_quizwiz_lead(string $type, array $data): void {
         flock($fp, LOCK_UN);
         fclose($fp);
     }
+
+    notify_quizwiz_lead($type, $data);
+}
+
+// Instant Telegram & Google Sheets notifications (configured via .env)
+function notify_quizwiz_lead(string $type, array $data): void {
+    $botToken = getenv('TELEGRAM_BOT_TOKEN') ?: ($_ENV['TELEGRAM_BOT_TOKEN'] ?? '');
+    $chatId   = getenv('TELEGRAM_CHAT_ID') ?: ($_ENV['TELEGRAM_CHAT_ID'] ?? '');
+    $sheetsUrl = getenv('GOOGLE_SHEETS_WEBHOOK_URL') ?: ($_ENV['GOOGLE_SHEETS_WEBHOOK_URL'] ?? '');
+
+    if ($botToken !== '' && $chatId !== '') {
+        $label = match ($type) {
+            'championship_enrollment' => 'New Championship Enrollment',
+            'campus_ambassador'       => 'New Campus Ambassador Application',
+            default                   => 'New Form Submission (' . $type . ')',
+        };
+        $lines = ["*{$label}*"];
+        foreach (['name' => 'Name', 'phone' => 'Phone', 'email' => 'Email', 'school' => 'School', 'class' => 'Class', 'group_or_program' => 'Program', 'enrollment_id' => 'Enrollment ID', 'message_or_statement' => 'Message', 'past_roles' => 'Past Roles'] as $key => $title) {
+            $val = trim((string)($data[$key] ?? ''));
+            if ($val !== '') {
+                $lines[] = "{$title}: {$val}";
+            }
+        }
+        $payload = json_encode(['chat_id' => $chatId, 'text' => implode("\n", $lines), 'parse_mode' => 'Markdown']);
+        if ($payload !== false) {
+            $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $payload, 'timeout' => 3, 'ignore_errors' => true]]);
+            @file_get_contents("https://api.telegram.org/bot{$botToken}/sendMessage", false, $ctx);
+        }
+    }
+
+    if ($sheetsUrl !== '') {
+        $payload = json_encode(array_merge(['timestamp' => date('Y-m-d H:i:s'), 'type' => $type], $data));
+        if ($payload !== false) {
+            $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $payload, 'timeout' => 3, 'ignore_errors' => true]]);
+            @file_get_contents($sheetsUrl, false, $ctx);
+        }
+    }
 }

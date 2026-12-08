@@ -46,7 +46,7 @@ require_once __DIR__ . '/data/quizzes.php';
                 <!-- Slide 1: All India Quiz Championship -->
                 <div class="banner-carousel-item" style="width: 50%; height: 100%; flex-shrink: 0;">
                     <a href="/enroll" title="Enroll in All India Quiz Championship" style="display: block; width: 100%; height: 100%;">
-                        <img src="/assets/images/Banner.jpeg" alt="All India Quiz Championship - Compete. Learn. Win!" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager" width="1280" height="720">
+                        <img src="/assets/images/Banner.jpeg" alt="All India Quiz Championship - Compete. Learn. Win!" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
                     </a>
                 </div>
 

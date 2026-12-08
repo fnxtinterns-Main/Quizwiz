@@ -122,9 +122,25 @@ $structured_data = [
         </script>
     <?php endif; ?>
 
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1340559288876516"
-         crossorigin="anonymous"></script>
+    <!-- Google AdSense (Deferred until interaction or 3.5s for fast LCP) -->
+    <script>
+    (function() {
+        var loaded = false;
+        function loadAdSense() {
+            if (loaded) return;
+            loaded = true;
+            var s = document.createElement('script');
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1340559288876516';
+            document.head.appendChild(s);
+        }
+        ['scroll', 'mousemove', 'touchstart', 'keydown'].forEach(function(evt) {
+            window.addEventListener(evt, loadAdSense, { once: true, passive: true });
+        });
+        setTimeout(loadAdSense, 3500);
+    })();
+    </script>
 
     <!-- Performance Preloads & Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

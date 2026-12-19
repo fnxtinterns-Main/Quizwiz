@@ -32,19 +32,26 @@ require_once __DIR__ . '/data/quizzes.php';
 <!-- ========================================== -->
 <!-- PROMO BANNER: AUTO-SCROLLING SLIDER (5s) -->
 <!-- ========================================== -->
-<section class="banner-promo section-fullscreen" style="display: flex; justify-content: center; background: #f8fafc; padding: 1.25rem 0 0.625rem; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
-    <div class="container" style="display: flex; justify-content: center;">
+<section class="banner-promo" style="width: 100%; background: #f8fafc; padding: 1.25rem 0 0.625rem; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
+    <div class="container">
         <div class="banner-carousel-wrapper" id="homeBannerCarousel" style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08); background: #0F172A;">
-            <div class="banner-carousel-track" id="bannerTrack" style="display: flex; width: 200%; height: 100%; transition: transform 0.85s cubic-bezier(0.25, 1, 0.5, 1); will-change: transform;">
+            <div class="banner-carousel-track" id="bannerTrack" style="display: flex; width: 300%; height: 100%; transition: transform 0.85s cubic-bezier(0.25, 1, 0.5, 1); will-change: transform;">
                 <!-- Slide 1: All India Quiz Championship -->
-                <div class="banner-carousel-item" style="width: 50%; height: 100%; flex-shrink: 0;">
+                <div class="banner-carousel-item" style="width: 33.333333%; height: 100%; flex-shrink: 0;">
                     <a href="/enroll" title="Enroll in All India Quiz Championship" style="display: block; width: 100%; height: 100%;">
                         <img src="/assets/images/Banner.jpeg" alt="All India Quiz Championship - Compete. Learn. Win!" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager" width="1280" height="720">
                     </a>
                 </div>
 
-                <!-- Slide 2: Har Student. Har Sapna. Har Exam. -->
-                <div class="banner-carousel-item" style="width: 50%; height: 100%; flex-shrink: 0;">
+                <!-- Slide 2: December Quiz Championship (21 December 2026) -->
+                <div class="banner-carousel-item" style="width: 33.333333%; height: 100%; flex-shrink: 0;">
+                    <a href="https://quizwiz.infintylearning.net/" target="_blank" rel="noopener noreferrer" title="December Quiz Championship - 21 December 2026" style="display: block; width: 100%; height: 100%;">
+                        <img src="/assets/images/december-quiz-banner.webp" alt="QuizWiz Presents December Quiz Championship - 21 December 2026" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager" width="1024" height="574">
+                    </a>
+                </div>
+
+                <!-- Slide 3: Har Student. Har Sapna. Har Exam. -->
+                <div class="banner-carousel-item" style="width: 33.333333%; height: 100%; flex-shrink: 0;">
                     <a href="/quizzes" title="Explore Practice Quizzes for All Exams" style="display: block; width: 100%; height: 100%;">
                         <img src="/assets/images/banner-exams.jpg" alt="QuizWiz - Har Student. Har Sapna. Har Exam." style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="lazy" width="1024" height="576">
                     </a>
@@ -68,9 +75,11 @@ require_once __DIR__ . '/data/quizzes.php';
     const carousel = document.getElementById('homeBannerCarousel');
     if (!track || !carousel) return;
 
+    const totalSlides = track.children.length || 3;
+
     function scrollSlide(idx) {
-        currentIdx = (idx % 2 + 2) % 2;
-        track.style.transform = 'translateX(-' + (currentIdx * 50) + '%)';
+        currentIdx = (idx % totalSlides + totalSlides) % totalSlides;
+        track.style.transform = 'translateX(-' + (currentIdx * (100 / totalSlides)) + '%)';
     }
 
     window.quizWizNextSlide = function(e) {

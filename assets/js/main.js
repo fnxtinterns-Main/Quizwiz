@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
             optionsHtml += `
                 <button class="quiz-option-btn" data-index="${idx}">
                     <span style="font-weight: 700; color: var(--primary); min-width: 24px;">${String.fromCharCode(65 + idx)}.</span>
-                    <span>${opt}</span>
+                    <span>${escapeHtml(opt)}</span>
                 </button>
             `;
         });
@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span style="color: var(--secondary); font-weight: 600;">Score: ${userScore}</span>
             </div>
             <h4 style="font-size: 1.15rem; color: var(--primary); margin-bottom: 20px; line-height: 1.4;">
-                ${q.q}
+                ${escapeHtml(q.q)}
             </h4>
             <div class="options-group">
                 ${optionsHtml}
@@ -229,14 +229,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     expBox.style.display = 'block';
                     expBox.style.background = '#ECFDF5';
                     expBox.style.color = '#065F46';
-                    expBox.innerHTML = `<strong>Correct!</strong> ${q.exp}`;
+                    expBox.innerHTML = `<strong>Correct!</strong> ${escapeHtml(q.exp)}`;
                 } else {
                     this.classList.add('wrong');
                     optionBtns[q.correct].classList.add('correct');
                     expBox.style.display = 'block';
                     expBox.style.background = '#FEF2F2';
                     expBox.style.color = '#991B1B';
-                    expBox.innerHTML = `<strong>Incorrect.</strong> ${q.exp}`;
+                    expBox.innerHTML = `<strong>Incorrect.</strong> ${escapeHtml(q.exp)}`;
                 }
 
                 nextBtn.style.display = 'inline-flex';
@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 const formData = new FormData(enrollForm);
-                const res = await fetch('/api/register.php', {
+                const res = await fetch('/api/register', {
                     method: 'POST',
                     body: formData,
                     headers: { 'Accept': 'application/json' }

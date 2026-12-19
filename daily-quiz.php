@@ -231,6 +231,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nextBtn) nextBtn.style.display = 'inline-flex';
     }
 
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     function loadQuestion() {
         startTimer();
         const area = document.getElementById('dailyQuestionArea');
@@ -269,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
             optionsHtml += `
                 <button class="quiz-option-btn" data-index="${idx}">
                     <span style="font-weight: 700; color: var(--primary); min-width: 24px;">${String.fromCharCode(65 + idx)}.</span>
-                    <span>${opt}</span>
+                    <span>${escapeHtml(opt)}</span>
                 </button>
             `;
         });
@@ -280,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span style="color: var(--secondary); font-weight: 700;">Score: ${score}</span>
             </div>
             <h3 style="font-size: 1.25rem; color: var(--primary); margin-bottom: 20px; line-height: 1.4;">
-                ${q.q}
+                ${escapeHtml(q.q)}
             </h3>
             <div class="options-group">
                 ${optionsHtml}
@@ -307,14 +316,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     expBox.style.display = 'block';
                     expBox.style.background = '#ECFDF5';
                     expBox.style.color = '#065F46';
-                    expBox.innerHTML = `<strong>Correct! 🌟</strong> ${q.exp}`;
+                    expBox.innerHTML = `<strong>Correct! 🌟</strong> ${escapeHtml(q.exp)}`;
                 } else {
                     this.classList.add('wrong');
                     optionBtns[q.correct].classList.add('correct');
                     expBox.style.display = 'block';
                     expBox.style.background = '#FEF2F2';
                     expBox.style.color = '#991B1B';
-                    expBox.innerHTML = `<strong>Incorrect. 💡</strong> ${q.exp}`;
+                    expBox.innerHTML = `<strong>Incorrect. 💡</strong> ${escapeHtml(q.exp)}`;
                 }
 
                 nextBtn.style.display = 'inline-flex';

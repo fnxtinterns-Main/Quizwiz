@@ -1,3 +1,5 @@
+
+
 <?php
 $current_page = 'contact';
 $page_title = 'Contact Us | QuizWiz Support & Helpline';
@@ -8,27 +10,20 @@ require_once __DIR__ . '/includes/header.php';
 $feedback = '';
 $form_error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'send_inquiry') {
-    // Spam protection: honeypot & submission velocity check
-    $honeypot = trim($_POST['website_url'] ?? '');
-    $form_time = (int)($_POST['form_time'] ?? 0);
-    $is_bot = !empty($honeypot) || ($form_time > 0 && (time() - $form_time) < 2);
-
     $sender_name = trim($_POST['name'] ?? '');
     $sender_email = normalize_email((string)($_POST['email'] ?? ''));
     $sender_phone = trim($_POST['phone'] ?? '');
     $sender_msg = trim($_POST['message'] ?? '');
     $safe_sender = htmlspecialchars($sender_name, ENT_QUOTES, 'UTF-8');
 
-    if ($is_bot) {
-        log_bot_attempt('contact', !empty($honeypot) ? 'honeypot_filled' : 'submitted_too_fast', ['email' => $sender_email]);
-        $feedback = "Thank you, {$safe_sender}. Your message has been received!";
-    } elseif (!check_rate_limit('contact', 4, 60)) {
-        log_bot_attempt('contact', 'rate_limit_exceeded', ['email' => $sender_email]);
-        http_response_code(429);
-        $form_error = 'Too many contact requests. Please wait a minute before trying again.';
-    } elseif (!verify_turnstile_token((string)($_POST['cf-turnstile-response'] ?? ''))) {
-        log_bot_attempt('contact', 'turnstile_failed', ['email' => $sender_email]);
-        $form_error = 'Security verification failed. Please complete the CAPTCHA and try again.';
+    $guard = guard_public_form('contact', $_POST, 4);
+    if ($guard !== null) {
+        if ($guard['status'] === 'bot_silent') {
+            $feedback = "Thank you, {$safe_sender}. Your message has been received!";
+        } else {
+            http_response_code($guard['http']);
+            $form_error = $guard['message'];
+        }
     } elseif (is_disposable_or_fake_email($sender_email)) {
         log_bot_attempt('contact', 'invalid_or_disposable_email', ['email' => $sender_email]);
         $form_error = 'Please enter a valid personal or school email address so we can respond to your message.';
@@ -69,8 +64,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         </p>
     </div>
 </section>
-
-<?php require __DIR__ . '/includes/app-download-qr.php'; ?>
 
 <section class="section">
     <div class="container">

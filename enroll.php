@@ -11,127 +11,24 @@ $show_login_link = false;
 $email = '';
 $email_confirmation = '';
 
-// Handle Enrollment Form Submission
+// Handle non-JS fallback enrollment form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'enroll_student') {
-    // Spam protection: honeypot & submission velocity check
-    $honeypot = trim($_POST['website_url'] ?? '');
-    $form_time = (int)($_POST['form_time'] ?? 0);
-    $is_bot = !empty($honeypot) || ($form_time > 0 && (time() - $form_time) < 2);
-
-    $name = trim($_POST['student_name'] ?? '');
     $email = normalize_email((string)($_POST['email'] ?? ''));
     $email_confirmation = normalize_email((string)($_POST['email_confirmation'] ?? ''));
-    $phone = trim($_POST['phone'] ?? '');
-    $school = trim($_POST['school'] ?? '');
-    $class = trim($_POST['student_class'] ?? '');
-    $group = trim($_POST['competition_group'] ?? '');
 
-    // Validation
-    if ($is_bot) {
-        log_bot_attempt('enroll', !empty($honeypot) ? 'honeypot_filled' : 'submitted_too_fast', ['email' => $email]);
-        $success_message = "Thank you, " . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . "! Your registration has been received.";
-    } elseif (!check_rate_limit('register', 5, 60)) {
-        log_bot_attempt('enroll', 'rate_limit_exceeded', ['email' => $email]);
-        http_response_code(429);
-        $error_message = 'Too many registration attempts. Please wait a minute and try again.';
-    } elseif (!verify_turnstile_token((string)($_POST['cf-turnstile-response'] ?? ''))) {
-        log_bot_attempt('enroll', 'turnstile_failed', ['email' => $email]);
-        $error_message = 'Security verification failed. Please complete the CAPTCHA and try again.';
-    } elseif (empty($name) || empty($email) || empty($phone) || empty($school) || empty($class) || empty($group)) {
-        $error_message = 'Please fill in all mandatory fields before submitting.';
-    } elseif (is_disposable_or_fake_email($email)) {
-        log_bot_attempt('enroll', 'invalid_or_disposable_email', ['email' => $email]);
-        $error_message = 'Please use a valid personal or school email address.';
-    } elseif ($email !== $email_confirmation) {
-        $error_message = 'The email addresses do not match. Please confirm the email address you want to use for enrollment.';
+    $claim_status = claim_quizwiz_form_submission('enrollment', $_POST['submission_token'] ?? '');
+    if ($claim_status === 'duplicate') {
+        $success_message = 'This enrollment was already received. No duplicate emails were sent.';
+    } elseif ($claim_status !== 'claimed') {
+        $error_message = 'We could not verify this submission. Please refresh the page and submit the form again.';
     } else {
-        $claim_status = claim_quizwiz_form_submission('enrollment', $_POST['submission_token'] ?? '');
-        if ($claim_status === 'duplicate') {
-            $success_message = 'This enrollment was already received. No duplicate emails were sent.';
-        } elseif ($claim_status !== 'claimed') {
-            $error_message = 'We could not verify this submission. Please refresh the page and submit the form again.';
+        $reg = process_quizwiz_registration($_POST, true);
+        if (!empty($reg['ok'])) {
+            $success_message = $reg['message'];
         } else {
-            // Atomic INSERT (UNIQUE constraint on email prevents race conditions)
-            $regResult = register_quizwiz_user([
-                'name' => $name,
-                'email' => $email,
-                'phone' => $phone,
-                'school' => $school,
-                'class' => $class,
-                'group' => $group,
-            ]);
-
-            if ($regResult['status'] === 'duplicate') {
-                http_response_code(409);
-                $error_message = 'This email is already registered. Please log in.';
-                $show_login_link = true;
-            } elseif ($regResult['status'] !== 'created') {
-                http_response_code(500);
-                $error_message = $regResult['message'];
-            } else {
-                // Record lead securely with all student registration fields
-                record_quizwiz_lead('championship_enrollment', [
-                    'name' => $name,
-                    'email' => $email,
-                    'phone' => $phone,
-                    'school' => $school,
-                    'class' => $class,
-                    'group_or_program' => $group
-                ]);
-
-                $safe_name = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-                $safe_group = htmlspecialchars($group, ENT_QUOTES, 'UTF-8');
-                $safe_school = htmlspecialchars($school, ENT_QUOTES, 'UTF-8');
-                $safe_phone = htmlspecialchars($phone, ENT_QUOTES, 'UTF-8');
-                $verifyUrl = SITE_ORIGIN . '/login?verified=1&token=' . urlencode($regResult['verification_token']);
-
-                $internalMsg = "<h3 style='color:#1B2559;'>New Student Championship Enrollment</h3>"
-                    . "<p><strong>Student Name:</strong> {$safe_name}</p>"
-                    . "<p><strong>Class:</strong> " . htmlspecialchars($class, ENT_QUOTES, 'UTF-8') . "</p>"
-                    . "<p><strong>Competition Group:</strong> {$safe_group}</p>"
-                    . "<p><strong>School / Institution:</strong> {$safe_school}</p>"
-                    . "<p><strong>WhatsApp Phone:</strong> {$safe_phone}</p>"
-                    . "<p><strong>Email:</strong> " . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "</p>"
-                    . "<p style='font-size:12px;color:#64748B;'>Submitted via quizwiz.co.in/enroll on " . date('d M Y, h:i A') . "</p>";
-
-                $studentMsg = "<h2 style='color:#1B2559;margin-top:0;'>Verify your email, {$safe_name}</h2>"
-                    . "<p>Thank you for registering for the All India Quiz Championships ({$safe_group}) from {$safe_school}.</p>"
-                    . "<p>Please confirm your email address by opening the link below:</p>"
-                    . "<p style='margin:20px 0;'><a href='{$verifyUrl}' style='display:inline-block;background:#FF6B00;color:#FFFFFF;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700;'>Verify Email Address</a></p>"
-                    . "<p style='font-size:13px;color:#64748B;'>If the button does not work, copy and paste this link: {$verifyUrl}</p>"
-                    . "<p>Warm regards,<br><strong>QuizWiz Support Team</strong></p>";
-
-                $studentText = "Verify your email, {$name}\n\n"
-                    . "Thank you for registering for the All India Quiz Championships ({$group}) from {$school}.\n\n"
-                    . "Please confirm your email address by visiting:\n{$verifyUrl}\n\n"
-                    . "Warm regards,\nQuizWiz Support Team";
-
-                $mailBatch = [
-                    [
-                        'to' => EMAIL_SUPPORT,
-                        'subject' => "New Championship Enrollment: {$name} ({$group})",
-                        'messageHtml' => $internalMsg,
-                        'fromEmail' => EMAIL_SUPPORT,
-                        'fromName' => 'QuizWiz Enrollments'
-                    ],
-                    [
-                        'to' => $email,
-                        'subject' => 'Verify your email',
-                        'messageHtml' => $studentMsg,
-                        'messageText' => $studentText,
-                        'fromEmail' => EMAIL_SUPPORT,
-                        'fromName' => 'QuizWiz'
-                    ]
-                ];
-                $mailResults = send_quizwiz_batch_mail($mailBatch);
-                $confirmation_sent = !empty($mailResults[1]);
-
-                $success_message = "Thank you, {$safe_name}! Your enrollment for {$safe_group} has been successfully recorded. ";
-                $success_message .= $confirmation_sent
-                    ? "Please check {$email} to verify your email. "
-                    : "Your registration is saved, but we could not send a verification email to {$email}. Please contact " . EMAIL_SUPPORT . ". ";
-                $success_message .= "Our academic team will WhatsApp the preparation syllabus and exam schedule to {$safe_phone}.";
-            }
+            http_response_code((int)($reg['http'] ?? 400));
+            $error_message = $reg['message'];
+            $show_login_link = !empty($reg['login_url']);
         }
     }
 }
@@ -153,8 +50,6 @@ $submission_token = bin2hex(random_bytes(32));
         </p>
     </div>
 </section>
-
-<?php require __DIR__ . '/includes/app-download-qr.php'; ?>
 
 <section class="section">
     <div class="container">
@@ -211,6 +106,11 @@ $submission_token = bin2hex(random_bytes(32));
                                 <input type="email" id="email_confirmation" name="email_confirmation" class="form-control" placeholder="Re-enter the same email address" autocomplete="off" value="<?php echo htmlspecialchars($email_confirmation, ENT_QUOTES, 'UTF-8'); ?>" required>
                                 <span class="form-text">Your enrollment acknowledgment will be sent to this address.</span>
                             </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="password">Create Account Password <span class="text-orange">*</span></label>
+                            <input type="password" id="password" name="password" class="form-control" minlength="6" placeholder="At least 6 characters" autocomplete="new-password" required>
                         </div>
 
                         <div class="form-row-grid">

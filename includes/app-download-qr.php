@@ -14,7 +14,7 @@
                 </a>
             </div>
             <a href="<?php echo PLAYSTORE_URL; ?>" target="_blank" rel="noopener noreferrer" aria-label="Open QuizWiz on Google Play" style="display: block; flex: 0 1 220px; text-align: center;">
-                <img src="/assets/images/quizwiz-playstore-qr.png" alt="QuizWiz Google Play download QR code" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto; border-radius: 12px;">
+                <img src="/assets/images/quizwiz-playstore-qr.png?v=2" alt="QuizWiz Google Play download QR code" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto; border-radius: 12px;">
             </a>
         </div>
     </div>

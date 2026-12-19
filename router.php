@@ -13,7 +13,7 @@ $uri = urldecode($uri);
 $requested = __DIR__ . $uri;
 
 // 0. Protect sensitive folders and data from direct access
-if (preg_match('#^/(data|\.env|includes)/#i', $uri) || preg_match('/\.(csv|json|log|env)$/i', $uri)) {
+if (preg_match('#^/(data|\.env|includes|tests|database)/#i', $uri) || preg_match('/\.(csv|json|log|env|sql)$/i', $uri)) {
     http_response_code(403);
     echo "<!DOCTYPE html><html><head><title>403 Forbidden</title></head><body style='font-family:sans-serif;text-align:center;padding:50px;'><h1>403 - Forbidden</h1><p>Direct access to this resource is prohibited.</p></body></html>";
     return true;

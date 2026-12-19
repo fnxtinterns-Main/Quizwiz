@@ -1,6 +1,6 @@
 <?php
 /**
- * QuizWiz Security, Anti-Bot, Rate Limiting & Atomic User Registration Helpers
+ * QuizWiz Security, Anti-Bot, Rate Limiting, Auth & Atomic Registration Helpers
  */
 
 function normalize_email(string $email): string {
@@ -28,6 +28,10 @@ function log_bot_attempt(string $form, string $reason, array $meta = []): void {
     if (!is_dir($dir)) {
         @mkdir($dir, 0755, true);
     }
+    $logPath = $dir . '/bot_attempts.log';
+    if (file_exists($logPath) && @filesize($logPath) > 5 * 1024 * 1024) {
+        @rename($logPath, $dir . '/bot_attempts.log.1');
+    }
     $entry = [
         'timestamp' => date('c'),
         'ip' => get_client_ip(),
@@ -37,22 +41,25 @@ function log_bot_attempt(string $form, string $reason, array $meta = []): void {
         'meta' => $meta,
     ];
     $line = json_encode($entry, JSON_UNESCAPED_SLASHES) . PHP_EOL;
-    @file_put_contents($dir . '/bot_attempts.log', $line, FILE_APPEND | LOCK_EX);
+    @file_put_contents($logPath, $line, FILE_APPEND | LOCK_EX);
 }
 
 /**
- * File-locked per-IP sliding-window rate limiter.
- * Returns true if request is allowed, false if limit exceeded.
+ * Per-IP sharded file-locked sliding-window rate limiter (avoids global lock contention).
+ * Returns true if allowed, false if limit exceeded.
  */
 function check_rate_limit(string $scope, int $maxRequests = 5, int $windowSeconds = 60, ?string $ipOverride = null): bool {
-    $dir = __DIR__ . '/../data';
+    $dir = __DIR__ . '/../data/rate_limits';
     if (!is_dir($dir)) {
         @mkdir($dir, 0755, true);
     }
-    $path = $dir . '/rate_limits.json';
+    $ip = $ipOverride ?? get_client_ip();
+    $bucket = hash('sha256', $scope . '|' . $ip);
+    $path = $dir . '/' . $bucket . '.json';
+
     $fp = @fopen($path, 'c+');
     if ($fp === false) {
-        return true; // Fail open if filesystem is temporarily unwritable
+        return true;
     }
     if (!flock($fp, LOCK_EX)) {
         fclose($fp);
@@ -61,31 +68,15 @@ function check_rate_limit(string $scope, int $maxRequests = 5, int $windowSecond
 
     rewind($fp);
     $raw = stream_get_contents($fp);
-    $store = ($raw !== false && trim($raw) !== '') ? json_decode($raw, true) : [];
-    if (!is_array($store)) {
-        $store = [];
+    $hits = ($raw !== false && trim($raw) !== '') ? json_decode($raw, true) : [];
+    if (!is_array($hits)) {
+        $hits = [];
     }
 
     $now = time();
     $cutoff = $now - $windowSeconds;
-    $ip = $ipOverride ?? get_client_ip();
-    $key = hash('sha256', $scope . '|' . $ip);
+    $hits = array_values(array_filter($hits, fn($ts) => is_int($ts) && $ts > $cutoff));
 
-    // Prune expired buckets across store to keep file small
-    foreach ($store as $k => $timestamps) {
-        if (!is_array($timestamps)) {
-            unset($store[$k]);
-            continue;
-        }
-        $filtered = array_values(array_filter($timestamps, fn($ts) => is_int($ts) && $ts > $cutoff));
-        if (empty($filtered)) {
-            unset($store[$k]);
-        } else {
-            $store[$k] = $filtered;
-        }
-    }
-
-    $hits = $store[$key] ?? [];
     if (count($hits) >= $maxRequests) {
         flock($fp, LOCK_UN);
         fclose($fp);
@@ -93,9 +84,7 @@ function check_rate_limit(string $scope, int $maxRequests = 5, int $windowSecond
     }
 
     $hits[] = $now;
-    $store[$key] = $hits;
-
-    $encoded = json_encode($store);
+    $encoded = json_encode($hits);
     if (is_string($encoded)) {
         rewind($fp);
         ftruncate($fp, 0);
@@ -111,11 +100,21 @@ function check_rate_limit(string $scope, int $maxRequests = 5, int $windowSecond
  * Verify Cloudflare Turnstile token server-side.
  */
 function verify_turnstile_token(string $token, string $ip = ''): bool {
+    $siteKey = defined('TURNSTILE_SITE_KEY') ? TURNSTILE_SITE_KEY : '';
     $secret = defined('TURNSTILE_SECRET_KEY') ? TURNSTILE_SECRET_KEY : '';
-    if ($secret === '') {
-        // If keys are not configured yet, only allow in explicit local dev mode
-        return defined('APP_ENV') && APP_ENV === 'local';
+
+    if ($siteKey === '' && $secret === '') {
+        if (!defined('APP_ENV') || APP_ENV !== 'local') {
+            error_log('QuizWiz Turnstile keys missing in .env; skipping verification until configured.');
+        }
+        return true;
     }
+
+    if ($secret === '') {
+        error_log('QuizWiz TURNSTILE_SECRET_KEY is missing while TURNSTILE_SITE_KEY is set.');
+        return false;
+    }
+
     $token = trim($token);
     if ($token === '') {
         return false;
@@ -158,6 +157,59 @@ function verify_turnstile_token(string $token, string $ip = ''): bool {
 }
 
 /**
+ * Shared anti-bot guard for all public forms.
+ * Returns null if checks pass, or ['status' => 'bot_silent'|'error', 'http' => int, 'code' => string, 'message' => string].
+ */
+function guard_public_form(string $formName, array $input, int $maxPerMinute = 5): ?array {
+    $emailForLog = normalize_email((string)($input['email'] ?? ''));
+
+    $honeypot = trim((string)($input['website_url'] ?? ''));
+    if ($honeypot !== '') {
+        log_bot_attempt($formName, 'honeypot_filled', ['email' => $emailForLog]);
+        return [
+            'status' => 'bot_silent',
+            'http' => 200,
+            'code' => 'OK',
+            'message' => 'Thank you! Your submission has been received.',
+        ];
+    }
+
+    $formTime = (int)($input['form_time'] ?? 0);
+    if ($formTime > 0 && (time() - $formTime) < 2) {
+        log_bot_attempt($formName, 'submitted_too_fast', ['email' => $emailForLog]);
+        return [
+            'status' => 'error',
+            'http' => 422,
+            'code' => 'TOO_FAST',
+            'message' => 'Please wait a couple of seconds and submit again.',
+        ];
+    }
+
+    if (!check_rate_limit($formName, $maxPerMinute, 60)) {
+        log_bot_attempt($formName, 'rate_limit_exceeded', ['email' => $emailForLog]);
+        return [
+            'status' => 'error',
+            'http' => 429,
+            'code' => 'RATE_LIMITED',
+            'message' => 'Too many requests. Please wait a minute and try again.',
+        ];
+    }
+
+    $turnstileToken = (string)($input['cf-turnstile-response'] ?? ($input['turnstile_token'] ?? ''));
+    if (!verify_turnstile_token($turnstileToken)) {
+        log_bot_attempt($formName, 'turnstile_failed', ['email' => $emailForLog]);
+        return [
+            'status' => 'error',
+            'http' => 400,
+            'code' => 'CAPTCHA_FAILED',
+            'message' => 'Security verification failed. Please complete the CAPTCHA and try again.',
+        ];
+    }
+
+    return null;
+}
+
+/**
  * Reject disposable, temporary, or obviously fake email domains.
  */
 function is_disposable_or_fake_email(string $email): bool {
@@ -188,7 +240,6 @@ function is_disposable_or_fake_email(string $email): bool {
         return true;
     }
 
-    // Reject single-label TLDs or obviously invalid TLDs
     $tld = substr($domain, strrpos($domain, '.') + 1);
     if (strlen($tld) < 2 || in_array($tld, ['test', 'invalid', 'local', 'localhost', 'example'], true)) {
         return true;
@@ -217,8 +268,12 @@ function contains_spam_url(string $text): bool {
     return false;
 }
 
+function is_mysql_configured(): bool {
+    return (defined('DB_NAME') && DB_NAME !== '' && defined('DB_USER') && DB_USER !== '');
+}
+
 /**
- * Optional MySQL PDO connection (when DB_NAME is configured in .env).
+ * MySQL PDO connection (when DB_NAME is configured in .env).
  */
 function get_quizwiz_db(): ?PDO {
     static $pdo = null;
@@ -229,19 +284,17 @@ function get_quizwiz_db(): ?PDO {
     }
     $attempted = true;
 
-    $dbName = defined('DB_NAME') ? DB_NAME : '';
-    $dbUser = defined('DB_USER') ? DB_USER : '';
-    if ($dbName === '' || $dbUser === '') {
+    if (!is_mysql_configured()) {
         return null;
     }
 
     $host = defined('DB_HOST') ? DB_HOST : '127.0.0.1';
     $port = defined('DB_PORT') ? DB_PORT : '3306';
     $pass = defined('DB_PASS') ? DB_PASS : '';
-    $dsn = "mysql:host={$host};port={$port};dbname={$dbName};charset=utf8mb4";
+    $dsn = 'mysql:host=' . $host . ';port=' . $port . ';dbname=' . DB_NAME . ';charset=utf8mb4';
 
     try {
-        $pdo = new PDO($dsn, $dbUser, $pass, [
+        $pdo = new PDO($dsn, DB_USER, $pass, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
@@ -253,9 +306,44 @@ function get_quizwiz_db(): ?PDO {
     }
 }
 
+function with_local_users_store(callable $fn) {
+    $dir = __DIR__ . '/../data';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+    $storePath = $dir . '/users_store.json';
+    $fp = @fopen($storePath, 'c+');
+    if ($fp === false || !flock($fp, LOCK_EX)) {
+        if ($fp !== false) fclose($fp);
+        return null;
+    }
+
+    rewind($fp);
+    $raw = stream_get_contents($fp);
+    $users = ($raw !== false && trim($raw) !== '') ? json_decode($raw, true) : [];
+    if (!is_array($users)) {
+        $users = [];
+    }
+
+    $modified = false;
+    $result = $fn($users, $modified);
+
+    if ($modified) {
+        $encoded = json_encode($users, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        if (is_string($encoded) && rewind($fp) && ftruncate($fp, 0)) {
+            fwrite($fp, $encoded);
+            fflush($fp);
+        }
+    }
+
+    flock($fp, LOCK_UN);
+    fclose($fp);
+    return $result;
+}
+
 /**
  * Atomically register a user without SELECT-then-INSERT race conditions.
- * Returns: ['status' => 'created'|'duplicate'|'error', 'verification_token' => string, 'message' => string]
+ * Never falls back to JSON if DB_NAME is configured (prevents split-brain accounts).
  */
 function register_quizwiz_user(array $data): array {
     $email = normalize_email((string)($data['email'] ?? ''));
@@ -268,9 +356,15 @@ function register_quizwiz_user(array $data): array {
     $verificationToken = bin2hex(random_bytes(32));
     $ip = get_client_ip();
 
-    // 1. Primary: MySQL PDO with UNIQUE KEY uniq_users_email (email)
-    $pdo = get_quizwiz_db();
-    if ($pdo !== null) {
+    if (is_mysql_configured()) {
+        $pdo = get_quizwiz_db();
+        if ($pdo === null) {
+            return [
+                'status' => 'error',
+                'verification_token' => '',
+                'message' => 'Registration database is temporarily unavailable. Please try again shortly.',
+            ];
+        }
         try {
             $stmt = $pdo->prepare(
                 'INSERT INTO users (name, email, password_hash, phone, school, student_class, competition_group, verification_token, created_ip)
@@ -311,70 +405,312 @@ function register_quizwiz_user(array $data): array {
         }
     }
 
-    // 2. Fallback: File-locked atomic store when MySQL is not configured (e.g. local testing)
-    $dir = __DIR__ . '/../data';
-    if (!is_dir($dir)) {
-        @mkdir($dir, 0755, true);
-    }
-    $storePath = $dir . '/users_store.json';
-    $fp = @fopen($storePath, 'c+');
-    if ($fp === false || !flock($fp, LOCK_EX)) {
-        if ($fp !== false) fclose($fp);
+    // Local-only unconfigured DB fallback (when DB_NAME is empty)
+    $res = with_local_users_store(function(array &$users, bool &$modified) use ($email, $name, $passwordHash, $phone, $school, $class, $group, $verificationToken, $ip) {
+        if (isset($users[$email])) {
+            return [
+                'status' => 'duplicate',
+                'verification_token' => '',
+                'message' => 'This email is already registered. Please log in.',
+            ];
+        }
+        $users[$email] = [
+            'name' => $name,
+            'email' => $email,
+            'password_hash' => $passwordHash,
+            'phone' => $phone,
+            'school' => $school,
+            'student_class' => $class,
+            'competition_group' => $group,
+            'verification_token' => $verificationToken,
+            'email_verified_at' => null,
+            'created_ip' => $ip,
+            'created_at' => date('c'),
+        ];
+        $modified = true;
         return [
-            'status' => 'error',
-            'verification_token' => '',
-            'message' => 'Registration store unavailable. Please try again.',
+            'status' => 'created',
+            'verification_token' => $verificationToken,
+            'message' => 'Registration created.',
+        ];
+    });
+
+    return is_array($res) ? $res : [
+        'status' => 'error',
+        'verification_token' => '',
+        'message' => 'Registration store unavailable. Please try again.',
+    ];
+}
+
+/**
+ * Shared registration workflow used by both /enroll and /api/register.
+ */
+function process_quizwiz_registration(array $input, bool $requireConsent = true): array {
+    $guard = guard_public_form('register', $input, 5);
+    if ($guard !== null) {
+        return [
+            'ok' => ($guard['status'] === 'bot_silent'),
+            'http' => $guard['http'],
+            'code' => $guard['code'],
+            'message' => $guard['message'],
+            'silent_bot' => ($guard['status'] === 'bot_silent'),
         ];
     }
 
-    rewind($fp);
-    $raw = stream_get_contents($fp);
-    $users = ($raw !== false && trim($raw) !== '') ? json_decode($raw, true) : [];
-    if (!is_array($users)) {
-        $users = [];
+    $name = trim((string)($input['student_name'] ?? ($input['name'] ?? '')));
+    $email = normalize_email((string)($input['email'] ?? ''));
+    $emailConfirmation = normalize_email((string)($input['email_confirmation'] ?? $email));
+    $phone = trim((string)($input['phone'] ?? ''));
+    $school = trim((string)($input['school'] ?? ''));
+    $class = trim((string)($input['student_class'] ?? ($input['class'] ?? '')));
+    $group = trim((string)($input['competition_group'] ?? ($input['group'] ?? '')));
+    $password = (string)($input['password'] ?? '');
+    $consent = (string)($input['dpdp_parental_consent'] ?? '');
+
+    if ($name === '' || $email === '' || $phone === '' || $school === '' || $class === '' || $group === '') {
+        return ['ok' => false, 'http' => 422, 'code' => 'MISSING_FIELDS', 'message' => 'Please fill in all mandatory fields before submitting.'];
+    }
+    if ($requireConsent && $consent !== '1') {
+        return ['ok' => false, 'http' => 422, 'code' => 'CONSENT_REQUIRED', 'message' => 'Please confirm the DPDP Act 2023 parental/guardian consent checkbox before submitting.'];
+    }
+    if (is_disposable_or_fake_email($email)) {
+        log_bot_attempt('register', 'invalid_or_disposable_email', ['email' => $email]);
+        return ['ok' => false, 'http' => 422, 'code' => 'INVALID_EMAIL', 'message' => 'Please use a valid personal or school email address.'];
+    }
+    if ($email !== $emailConfirmation) {
+        return ['ok' => false, 'http' => 422, 'code' => 'EMAIL_MISMATCH', 'message' => 'The email addresses do not match. Please confirm your email address.'];
+    }
+    if ($password !== '' && strlen($password) < 6) {
+        return ['ok' => false, 'http' => 422, 'code' => 'WEAK_PASSWORD', 'message' => 'Password must be at least 6 characters long.'];
     }
 
-    // Unique key lookup inside exclusive file lock (atomic)
-    if (isset($users[$email])) {
-        flock($fp, LOCK_UN);
-        fclose($fp);
-        return [
-            'status' => 'duplicate',
-            'verification_token' => '',
-            'message' => 'This email is already registered. Please log in.',
-        ];
-    }
-
-    $users[$email] = [
+    $passwordHash = $password !== '' ? password_hash($password, PASSWORD_DEFAULT) : null;
+    $regResult = register_quizwiz_user([
         'name' => $name,
         'email' => $email,
-        'password_hash' => $passwordHash,
         'phone' => $phone,
         'school' => $school,
-        'student_class' => $class,
-        'competition_group' => $group,
-        'verification_token' => $verificationToken,
-        'email_verified_at' => null,
-        'created_ip' => $ip,
-        'created_at' => date('c'),
-    ];
+        'class' => $class,
+        'group' => $group,
+        'password_hash' => $passwordHash,
+    ]);
 
-    $encoded = json_encode($users, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-    if (!is_string($encoded) || !rewind($fp) || !ftruncate($fp, 0) || fwrite($fp, $encoded) !== strlen($encoded) || !fflush($fp)) {
-        flock($fp, LOCK_UN);
-        fclose($fp);
+    if ($regResult['status'] === 'duplicate') {
         return [
-            'status' => 'error',
-            'verification_token' => '',
-            'message' => 'Could not save registration. Please try again.',
+            'ok' => false,
+            'http' => 409,
+            'code' => 'EMAIL_EXISTS',
+            'message' => 'This email is already registered. Please log in.',
+            'login_url' => '/login',
         ];
     }
+    if ($regResult['status'] !== 'created') {
+        return ['ok' => false, 'http' => 500, 'code' => 'SERVER_ERROR', 'message' => $regResult['message']];
+    }
 
-    flock($fp, LOCK_UN);
-    fclose($fp);
+    record_quizwiz_lead('championship_enrollment', [
+        'name' => $name,
+        'email' => $email,
+        'phone' => $phone,
+        'school' => $school,
+        'class' => $class,
+        'group_or_program' => $group,
+    ]);
+
+    $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+    $safeGroup = htmlspecialchars($group, ENT_QUOTES, 'UTF-8');
+    $safeSchool = htmlspecialchars($school, ENT_QUOTES, 'UTF-8');
+    $safePhone = htmlspecialchars($phone, ENT_QUOTES, 'UTF-8');
+    $verifyUrl = SITE_ORIGIN . '/login?verified=1&token=' . urlencode($regResult['verification_token']);
+
+    $internalMsg = "<h3 style='color:#1B2559;'>New Student Championship Enrollment</h3>"
+        . "<p><strong>Student Name:</strong> {$safeName}</p>"
+        . "<p><strong>Class:</strong> " . htmlspecialchars($class, ENT_QUOTES, 'UTF-8') . "</p>"
+        . "<p><strong>Competition Group:</strong> {$safeGroup}</p>"
+        . "<p><strong>School / Institution:</strong> {$safeSchool}</p>"
+        . "<p><strong>WhatsApp Phone:</strong> {$safePhone}</p>"
+        . "<p><strong>Email:</strong> " . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "</p>"
+        . "<p style='font-size:12px;color:#64748B;'>Submitted via quizwiz.co.in on " . date('d M Y, h:i A') . "</p>";
+
+    $studentMsg = "<h2 style='color:#1B2559;margin-top:0;'>Verify your email, {$safeName}</h2>"
+        . "<p>Thank you for registering for the All India Quiz Championships ({$safeGroup}) from {$safeSchool}.</p>"
+        . "<p>Please confirm your email address by opening the link below:</p>"
+        . "<p style='margin:20px 0;'><a href='{$verifyUrl}' style='display:inline-block;background:#FF6B00;color:#FFFFFF;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700;'>Verify Email Address</a></p>"
+        . "<p style='font-size:13px;color:#64748B;'>If the button does not work, copy and paste this link: {$verifyUrl}</p>"
+        . "<p>Warm regards,<br><strong>QuizWiz Support Team</strong></p>";
+
+    $studentText = "Verify your email, {$name}\n\n"
+        . "Thank you for registering for the All India Quiz Championships ({$group}) from {$school}.\n\n"
+        . "Please confirm your email address by visiting:\n{$verifyUrl}\n\n"
+        . "Warm regards,\nQuizWiz Support Team";
+
+    $mailResults = send_quizwiz_batch_mail([
+        [
+            'to' => EMAIL_SUPPORT,
+            'subject' => "New Championship Enrollment: {$name} ({$group})",
+            'messageHtml' => $internalMsg,
+            'fromEmail' => EMAIL_SUPPORT,
+            'fromName' => 'QuizWiz Enrollments',
+        ],
+        [
+            'to' => $email,
+            'subject' => 'Verify your email',
+            'messageHtml' => $studentMsg,
+            'messageText' => $studentText,
+            'fromEmail' => EMAIL_SUPPORT,
+            'fromName' => 'QuizWiz',
+        ],
+    ]);
+
+    $confirmationSent = !empty($mailResults[1]);
+    $message = "Thank you, {$name}! Your enrollment for {$group} has been successfully recorded. ";
+    $message .= $confirmationSent
+        ? "Please check {$email} to verify your email."
+        : "Your account is saved, but we could not send the verification email right now. Please contact " . EMAIL_SUPPORT . ".";
+
     return [
-        'status' => 'created',
-        'verification_token' => $verificationToken,
-        'message' => 'Registration created.',
+        'ok' => true,
+        'http' => 201,
+        'code' => 'CREATED',
+        'email_sent' => $confirmationSent,
+        'message' => $message,
     ];
+}
+
+function verify_user_email_token(string $token): bool {
+    $token = trim($token);
+    if (!preg_match('/\A[a-f0-9]{64}\z/i', $token)) {
+        return false;
+    }
+
+    if (is_mysql_configured()) {
+        $pdo = get_quizwiz_db();
+        if ($pdo === null) return false;
+        $stmt = $pdo->prepare('UPDATE users SET email_verified_at = NOW(), verification_token = NULL WHERE verification_token = :token LIMIT 1');
+        $stmt->execute([':token' => $token]);
+        return $stmt->rowCount() > 0;
+    }
+
+    return (bool)with_local_users_store(function(array &$users, bool &$modified) use ($token) {
+        foreach ($users as $email => &$u) {
+            if (!empty($u['verification_token']) && hash_equals((string)$u['verification_token'], $token)) {
+                $u['email_verified_at'] = date('c');
+                $u['verification_token'] = null;
+                $modified = true;
+                return true;
+            }
+        }
+        return false;
+    });
+}
+
+function authenticate_quizwiz_user(string $email, string $password): array {
+    $email = normalize_email($email);
+    if ($email === '' || $password === '') {
+        return ['ok' => false, 'message' => 'Please enter both your email and password.'];
+    }
+
+    $user = null;
+    if (is_mysql_configured()) {
+        $pdo = get_quizwiz_db();
+        if ($pdo === null) {
+            return ['ok' => false, 'message' => 'Login service is temporarily unavailable.'];
+        }
+        $stmt = $pdo->prepare('SELECT id, name, email, password_hash, competition_group, email_verified_at FROM users WHERE email = :email LIMIT 1');
+        $stmt->execute([':email' => $email]);
+        $user = $stmt->fetch() ?: null;
+    } else {
+        $user = with_local_users_store(function(array &$users) use ($email) {
+            return $users[$email] ?? null;
+        });
+    }
+
+    if (!$user) {
+        return ['ok' => false, 'message' => 'Invalid email or password.'];
+    }
+    if (empty($user['password_hash'])) {
+        return ['ok' => false, 'message' => 'No password is set on this account yet. Please use Forgot Password below to set one.'];
+    }
+    if (!password_verify($password, (string)$user['password_hash'])) {
+        return ['ok' => false, 'message' => 'Invalid email or password.'];
+    }
+
+    return ['ok' => true, 'user' => $user];
+}
+
+function request_quizwiz_password_reset(string $email): void {
+    $email = normalize_email($email);
+    if (is_disposable_or_fake_email($email)) {
+        return;
+    }
+    $token = bin2hex(random_bytes(32));
+    $name = 'Student';
+    $found = false;
+
+    if (is_mysql_configured()) {
+        $pdo = get_quizwiz_db();
+        if ($pdo === null) return;
+        $stmt = $pdo->prepare('SELECT name FROM users WHERE email = :email LIMIT 1');
+        $stmt->execute([':email' => $email]);
+        $row = $stmt->fetch();
+        if ($row) {
+            $name = (string)$row['name'];
+            $upd = $pdo->prepare('UPDATE users SET verification_token = :token WHERE email = :email LIMIT 1');
+            $upd->execute([':token' => $token, ':email' => $email]);
+            $found = true;
+        }
+    } else {
+        $res = with_local_users_store(function(array &$users, bool &$modified) use ($email, $token) {
+            if (!isset($users[$email])) return null;
+            $users[$email]['verification_token'] = $token;
+            $modified = true;
+            return (string)($users[$email]['name'] ?? 'Student');
+        });
+        if (is_string($res)) {
+            $name = $res;
+            $found = true;
+        }
+    }
+
+    if ($found) {
+        $resetUrl = SITE_ORIGIN . '/forgot-password?token=' . urlencode($token);
+        $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+        $html = "<h2 style='color:#1B2559;margin-top:0;'>Reset your password, {$safeName}</h2>"
+            . "<p>We received a request to set or reset your QuizWiz account password.</p>"
+            . "<p style='margin:20px 0;'><a href='{$resetUrl}' style='display:inline-block;background:#FF6B00;color:#FFFFFF;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700;'>Set New Password</a></p>"
+            . "<p style='font-size:13px;color:#64748B;'>If you did not request this, you can safely ignore this email.</p>";
+        $text = "Reset your password, {$name}\n\nOpen this link to set a new password:\n{$resetUrl}\n\nIf you did not request this, ignore this email.";
+        send_quizwiz_mail($email, 'Reset your password', $html, EMAIL_SUPPORT, 'QuizWiz', $text);
+    }
+}
+
+function complete_quizwiz_password_reset(string $token, string $newPassword): bool {
+    $token = trim($token);
+    if (!preg_match('/\A[a-f0-9]{64}\z/i', $token) || strlen($newPassword) < 6) {
+        return false;
+    }
+    $hash = password_hash($newPassword, PASSWORD_DEFAULT);
+
+    if (is_mysql_configured()) {
+        $pdo = get_quizwiz_db();
+        if ($pdo === null) return false;
+        $stmt = $pdo->prepare('UPDATE users SET password_hash = :hash, email_verified_at = COALESCE(email_verified_at, NOW()), verification_token = NULL WHERE verification_token = :token LIMIT 1');
+        $stmt->execute([':hash' => $hash, ':token' => $token]);
+        return $stmt->rowCount() > 0;
+    }
+
+    return (bool)with_local_users_store(function(array &$users, bool &$modified) use ($token, $hash) {
+        foreach ($users as $email => &$u) {
+            if (!empty($u['verification_token']) && hash_equals((string)$u['verification_token'], $token)) {
+                $u['password_hash'] = $hash;
+                if (empty($u['email_verified_at'])) {
+                    $u['email_verified_at'] = date('c');
+                }
+                $u['verification_token'] = null;
+                $modified = true;
+                return true;
+            }
+        }
+        return false;
+    });
 }

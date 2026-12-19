@@ -61,7 +61,7 @@ define('PLAYSTORE_URL', 'https://play.google.com/store/apps/details?id=co.learno
 
 // Optional Analytics & Administration (Loaded from .env)
 define('GA_MEASUREMENT_ID', getenv('GA_MEASUREMENT_ID') ?: ($_ENV['GA_MEASUREMENT_ID'] ?? ''));
-define('ADMIN_EXPORT_KEY', getenv('ADMIN_EXPORT_KEY') ?: ($_ENV['ADMIN_EXPORT_KEY'] ?? 'QuizwizAdmin2026'));
+define('ADMIN_EXPORT_KEY', getenv('ADMIN_EXPORT_KEY') ?: ($_ENV['ADMIN_EXPORT_KEY'] ?? ''));
 
 // Social Links
 $social_links = [
@@ -289,7 +289,11 @@ function record_quizwiz_lead(string $type, array $data): void {
         }
 
         $sanitize = function($v) {
-            return trim(preg_replace('/\s+/', ' ', (string)($v ?? '')));
+            $clean = trim(preg_replace('/\s+/', ' ', (string)($v ?? '')));
+            if ($clean !== '' && preg_match('/^[=+\-@\t\r]/', $clean)) {
+                $clean = "'" . $clean;
+            }
+            return $clean;
         };
 
         $row = [
@@ -304,7 +308,7 @@ function record_quizwiz_lead(string $type, array $data): void {
             $sanitize($data['enrollment_id'] ?? ''),
             $sanitize($data['message_or_statement'] ?? ($data['detail2'] ?? '')),
             $sanitize($data['past_roles'] ?? ''),
-            $_SERVER['REMOTE_ADDR'] ?? ''
+            get_client_ip()
         ];
         fputcsv($fp, $row);
         flock($fp, LOCK_UN);

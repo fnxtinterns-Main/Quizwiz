@@ -13,11 +13,6 @@ $submission_error = '';
 $duplicate_submission = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'apply_ambassador') {
-    // Spam protection: honeypot & submission velocity check
-    $honeypot = trim($_POST['website_url'] ?? '');
-    $form_time = (int)($_POST['form_time'] ?? 0);
-    $is_bot = !empty($honeypot) || ($form_time > 0 && (time() - $form_time) < 2);
-
     $raw_name = trim($_POST['full_name'] ?? '');
     $raw_school = trim($_POST['school_name'] ?? '');
     $raw_phone = trim($_POST['whatsapp_num'] ?? '');
@@ -33,18 +28,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $raw_statement = trim($_POST['statement'] ?? '');
     $raw_past_roles = trim($_POST['past_roles'] ?? '');
 
-    if ($is_bot) {
-        log_bot_attempt('ambassador', !empty($honeypot) ? 'honeypot_filled' : 'submitted_too_fast', ['email' => $raw_email]);
-        $applicant_name = htmlspecialchars($raw_name, ENT_QUOTES, 'UTF-8');
-        $school_name = htmlspecialchars($raw_school, ENT_QUOTES, 'UTF-8');
-        $submitted = true;
-    } elseif (!check_rate_limit('ambassador', 4, 60)) {
-        log_bot_attempt('ambassador', 'rate_limit_exceeded', ['email' => $raw_email]);
-        http_response_code(429);
-        $submission_error = 'Too many application attempts. Please wait a minute and try again.';
-    } elseif (!verify_turnstile_token((string)($_POST['cf-turnstile-response'] ?? ''))) {
-        log_bot_attempt('ambassador', 'turnstile_failed', ['email' => $raw_email]);
-        $submission_error = 'Security verification failed. Please complete the CAPTCHA and try again.';
+    $guard = guard_public_form('ambassador', $_POST, 4);
+    if ($guard !== null) {
+        if ($guard['status'] === 'bot_silent') {
+            $applicant_name = htmlspecialchars($raw_name, ENT_QUOTES, 'UTF-8');
+            $school_name = htmlspecialchars($raw_school, ENT_QUOTES, 'UTF-8');
+            $submitted = true;
+        } else {
+            http_response_code($guard['http']);
+            $submission_error = $guard['message'];
+        }
     } else {
         if (is_disposable_or_fake_email($raw_email)) {
             log_bot_attempt('ambassador', 'invalid_or_disposable_email', ['email' => $raw_email]);
@@ -170,8 +163,6 @@ $submission_token = bin2hex(random_bytes(32));
         </div>
     </div>
 </section>
-
-<?php require __DIR__ . '/includes/app-download-qr.php'; ?>
 
 <!-- SECTION 1: THE 4 MEGA REWARDS -->
 <section class="section">

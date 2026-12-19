@@ -53,7 +53,7 @@ require_once __DIR__ . '/data/quizzes.php';
                 <!-- Slide 2: December Quiz Championship (21 December 2026) -->
                 <div class="banner-carousel-item" style="width: 33.333333%; height: 100%; flex-shrink: 0;">
                     <a href="https://quizwiz.infintylearning.net/" target="_blank" rel="noopener noreferrer" title="December Quiz Championship - 21 December 2026" style="display: block; width: 100%; height: 100%;">
-                        <img src="/assets/images/december-quiz-banner.webp" alt="QuizWiz Presents December Quiz Championship - 21 December 2026" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager" width="1024" height="574">
+                        <img src="/assets/images/december-quiz-banner.webp?v=2" alt="QuizWiz Presents December Quiz Championship - 21 December 2026" style="width: 100%; height: 100%; object-fit: contain; background: #031130; display: block;" loading="eager" width="962" height="649">
                     </a>
                 </div>
 

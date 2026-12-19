@@ -102,7 +102,6 @@ function check_rate_limit(string $scope, int $maxRequests = 5, int $windowSecond
 function verify_turnstile_token(string $token, string $ip = ''): bool {
     $siteKey = defined('TURNSTILE_SITE_KEY') ? TURNSTILE_SITE_KEY : '';
     $secret = defined('TURNSTILE_SECRET_KEY') ? TURNSTILE_SECRET_KEY : '';
-
     if ($siteKey === '' && $secret === '') {
         if (!defined('APP_ENV') || APP_ENV !== 'local') {
             error_log('QuizWiz Turnstile keys missing in .env; skipping verification until configured.');

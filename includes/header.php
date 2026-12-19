@@ -34,6 +34,13 @@ $structured_data = [
             '@id' => SITE_ORIGIN . '/#organization',
             'name' => SITE_NAME,
             'url' => SITE_ORIGIN . '/',
+            'telephone' => PHONE_RAW,
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Ranchi',
+                'addressRegion' => 'Jharkhand',
+                'addressCountry' => 'IN',
+            ],
             'logo' => [
                 '@type' => 'ImageObject',
                 'url' => SITE_ORIGIN . '/assets/images/logo.png',
@@ -115,27 +122,46 @@ $structured_data = [
         </script>
     <?php endif; ?>
 
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1340559288876516"
-         crossorigin="anonymous"></script>
+    <!-- Google AdSense (Deferred until interaction or 3.5s for fast LCP) -->
+    <script>
+    (function() {
+        var loaded = false;
+        function loadAdSense() {
+            if (loaded) return;
+            loaded = true;
+            var s = document.createElement('script');
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1340559288876516';
+            document.head.appendChild(s);
+        }
+        ['scroll', 'mousemove', 'touchstart', 'keydown'].forEach(function(evt) {
+            window.addEventListener(evt, loadAdSense, { once: true, passive: true });
+        });
+        setTimeout(loadAdSense, 3500);
+    })();
+    </script>
 
     <!-- Performance Preloads & Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     
-    <link rel="preload" href="/assets/css/style.css?v=3.4" as="style">
+    <?php if (($current_page ?? '') === 'home'): ?>
+    <link rel="preload" href="/assets/images/Banner.jpeg" as="image" fetchpriority="high">
+    <?php endif; ?>
     <link rel="preload" href="/assets/images/logo.png" as="image">
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Non-Blocking Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
     
     <!-- Non-Blocking FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
-    <!-- QuizWiz Modern Design System -->
-    <link rel="stylesheet" href="/assets/css/style.css?v=3.4">
+    <!-- QuizWiz Modern Design System (Minified) -->
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=3.4">
 </head>
 <body>
 
@@ -145,7 +171,7 @@ $structured_data = [
             <nav class="navbar">
                 <!-- Brand Logo (High Contrast White Container for Crisp Readability on Dark/Light Screens) -->
                 <a href="/" class="brand-logo" aria-label="QuizWiz Home">
-                    <img src="/assets/images/logo.png" alt="QuizWiz Logo">
+                    <img src="/assets/images/logo.png" alt="QuizWiz Logo" width="140" height="40">
                 </a>
 
                 <!-- Desktop Navigation Links -->
@@ -181,7 +207,7 @@ $structured_data = [
     <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
         <div class="mobile-drawer-header">
             <div style="background: #FFFFFF; padding: 4px 8px; border-radius: 8px;">
-                <img src="/assets/images/logo.png" alt="QuizWiz Logo" style="height: 34px;">
+                <img src="/assets/images/logo.png" alt="QuizWiz Logo" loading="lazy" width="120" height="34" style="height: 34px; width: auto;">
             </div>
             <button id="closeDrawerBtn" class="mobile-menu-btn" style="border: none;" aria-label="Close Navigation Menu">
                 <i class="fa-solid fa-xmark"></i>

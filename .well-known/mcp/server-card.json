@@ -1,0 +1,23 @@
+{
+  "name": "QuizWiz",
+  "version": "1.0.0",
+  "description": "All India Online Quiz Championship platform for school students and competitive exam aspirants.",
+  "endpoint": "https://quizwiz.co.in/",
+  "capabilities": {
+    "tools": false,
+    "resources": true,
+    "prompts": false
+  },
+  "resources": [
+    {
+      "uri": "https://quizwiz.co.in/llms.txt",
+      "name": "QuizWiz Site Guide",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://quizwiz.co.in/sitemap.xml",
+      "name": "QuizWiz Sitemap",
+      "mimeType": "application/xml"
+    }
+  ]
+}

@@ -1,4 +1,11 @@
 <?php
+header('Link: </llms.txt>; rel="alternate"; type="text/markdown"');
+if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'text/markdown') !== false && file_exists(__DIR__ . '/llms.txt')) {
+    header('Content-Type: text/markdown; charset=utf-8');
+    readfile(__DIR__ . '/llms.txt');
+    exit;
+}
+
 $current_page = 'home';
 $page_title = 'Online Quiz Competition | All India Championships';
 $page_desc = 'Explore QuizWiz daily quizzes and online championships for students in India. Practice science, math, general knowledge, history, and reasoning.';
@@ -39,7 +46,7 @@ require_once __DIR__ . '/data/quizzes.php';
                 <!-- Slide 1: All India Quiz Championship -->
                 <div class="banner-carousel-item" style="width: 33.333333%; height: 100%; flex-shrink: 0;">
                     <a href="/enroll" title="Enroll in All India Quiz Championship" style="display: block; width: 100%; height: 100%;">
-                        <img src="/assets/images/Banner.jpeg" alt="All India Quiz Championship - Compete. Learn. Win!" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager" width="1280" height="720">
+                        <img src="/assets/images/Banner.jpeg" alt="All India Quiz Championship - Compete. Learn. Win!" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
                     </a>
                 </div>
 

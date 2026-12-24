@@ -18,8 +18,8 @@ $top_champions = [
         'class' => 'Class 7',
         'school' => 'Ascent International School, Greater Noida',
         'city' => 'Uttar Pradesh',
-        'score' => 2980,
-        'accuracy' => '1st Prize • Won PS5',
+        'score' => 285,
+        'accuracy' => 'Diamond • Rank 1',
         'title' => 'Dec 2026 1st Prize'
     ],
     [
@@ -28,8 +28,8 @@ $top_champions = [
         'class' => 'Class 6',
         'school' => 'Dr. J.K. Sinha Memorial International School of Learning',
         'city' => 'India',
-        'score' => 2910,
-        'accuracy' => '2nd Prize Winner',
+        'score' => 276,
+        'accuracy' => 'Ruby • Rank 2',
         'title' => 'Dec 2026 2nd Prize'
     ],
     [
@@ -38,8 +38,8 @@ $top_champions = [
         'class' => 'Class 10',
         'school' => 'Rajkamal Saraswati Vidya Mandir',
         'city' => 'Dhanbad',
-        'score' => 2860,
-        'accuracy' => '3rd Prize Winner',
+        'score' => 240,
+        'accuracy' => 'Emerald • Rank 3',
         'title' => 'Dec 2026 3rd Prize'
     ],
     [

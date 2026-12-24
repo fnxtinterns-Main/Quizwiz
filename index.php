@@ -50,10 +50,10 @@ require_once __DIR__ . '/data/quizzes.php';
                     </a>
                 </div>
 
-                <!-- Slide 2: December Quiz Championship (21 December 2026) -->
+                <!-- Slide 2: January Challenger (30 January 2027) -->
                 <div class="banner-carousel-item" style="width: 33.333333%; height: 100%; flex-shrink: 0;">
-                    <a href="https://quizwiz.infintylearning.net/" target="_blank" rel="noopener noreferrer" title="December Quiz Championship - 21 December 2026" style="display: block; width: 100%; height: 100%;">
-                        <img src="/assets/images/december-quiz-banner.webp?v=2" alt="QuizWiz Presents December Quiz Championship - 21 December 2026" style="width: 100%; height: 100%; object-fit: contain; background: #031130; display: block;" loading="eager" width="962" height="649">
+                    <a href="https://quizwiz.infintylearning.net/" target="_blank" rel="noopener noreferrer" title="January Challenger - 30 January 2027" style="display: block; width: 100%; height: 100%;">
+                        <img src="/assets/images/january-challenger-banner.jpg" alt="QuizWiz Presents January Challenger - 30 January 2027" style="width: 100%; height: 100%; object-fit: contain; background: #031130; display: block;" loading="eager" width="900" height="1600">
                     </a>
                 </div>
 
@@ -348,28 +348,28 @@ require_once __DIR__ . '/data/quizzes.php';
 
             <!-- Winners Podium Cards -->
             <div style="display: flex; flex-direction: column; gap: 16px;">
-                <div style="background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 215, 0, 0.5); border-radius: 14px; padding: 20px; display: flex; align-items: center; gap: 16px;">
-                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FBBF24, #D97706); color: #0F172A; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1st</div>
-                    <div>
-                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #FCD34D; letter-spacing: 0.05em;">1st Prize Winner &bull; Won Sony PS5</div>
+                <div style="background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 14px; padding: 20px; display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #38BDF8, #0284C7); color: #FFFFFF; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">💎</div>
+                    <div style="flex: 1;">
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #7DD3FC; letter-spacing: 0.05em;">Diamond &bull; Rank 1 &bull; 285/300 pts &bull; Won Sony PS5</div>
                         <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.2rem;">Unnat Singh Mehta</h3>
                         <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 7 &bull; Ascent International School, Greater Noida, Uttar Pradesh</p>
                     </div>
                 </div>
 
-                <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px;">
-                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #E2E8F0, #94A3B8); color: #0F172A; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2nd</div>
-                    <div>
-                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #E2E8F0; letter-spacing: 0.05em;">2nd Prize Winner</div>
+                <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(244, 63, 94, 0.45); border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FB7185, #BE123C); color: #FFFFFF; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">♦️</div>
+                    <div style="flex: 1;">
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #FDA4AF; letter-spacing: 0.05em;">Ruby &bull; Rank 2 &bull; 276/300 pts &bull; 2nd Prize Winner</div>
                         <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.15rem;">Aarush Pathak</h3>
                         <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 6 &bull; Dr. J.K. Sinha Memorial International School of Learning</p>
                     </div>
                 </div>
 
-                <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px;">
-                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FDBA74, #C2410C); color: #FFFFFF; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3rd</div>
-                    <div>
-                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #FDBA74; letter-spacing: 0.05em;">3rd Prize Winner</div>
+                <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #34D399, #047857); color: #FFFFFF; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">❇️</div>
+                    <div style="flex: 1;">
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #6EE7B7; letter-spacing: 0.05em;">Emerald &bull; Rank 3 &bull; 240/300 pts &bull; 3rd Prize Winner</div>
                         <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.15rem;">Rishika Pathak</h3>
                         <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 10 &bull; Rajkamal Saraswati Vidya Mandir, Dhanbad</p>
                     </div>
@@ -511,9 +511,9 @@ require_once __DIR__ . '/data/quizzes.php';
                     "QuizWiz has been a game-changer for my daughter. The Science Explorer tests made learning outside her school curriculum exciting, and the All India leaderboard motivated her to improve every weekend."
                 </p>
                 <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border-light); padding-top: 16px;">
-                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-surface); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700;">PD</div>
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-surface); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700;">MD</div>
                     <div>
-                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Prerna Dani</strong>
+                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Meenakshi Deshmukh</strong>
                         <span style="font-size: 0.8rem; color: var(--text-muted);">Parent of Class 5 Student, Nashik</span>
                     </div>
                 </div>
@@ -524,13 +524,13 @@ require_once __DIR__ . '/data/quizzes.php';
                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                 </div>
                 <p style="font-style: italic; flex: 1;">
-                    "Competing with thousands of students across different states gave me real competition exposure. The Math Mastermind and History Trek rounds helped me significantly in my NTSE preparation."
+                    "I was very happy to play quizzes on QuizWiz that truly challenge my intellectual level. Competing with students across India pushed me to think faster and learn beyond my textbooks!"
                 </p>
                 <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border-light); padding-top: 16px;">
-                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--secondary-surface); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-weight: 700;">RR</div>
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--secondary-surface); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-weight: 700;">SM</div>
                     <div>
-                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Rishabh Raj</strong>
-                        <span style="font-size: 0.8rem; color: var(--text-muted);">Class 9 Student, Ranchi</span>
+                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Sradha Suhasini Mohanty</strong>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Class 7th Student, Odisha</span>
                     </div>
                 </div>
             </div>
@@ -543,9 +543,9 @@ require_once __DIR__ . '/data/quizzes.php';
                     "As a school coordinator, we enrolled 80+ students into the QuizWiz championship. The platform is smooth, transparent, and genuinely fosters healthy academic curiosity among students."
                 </p>
                 <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border-light); padding-top: 16px;">
-                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-surface); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700;">AK</div>
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-surface); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700;">SC</div>
                     <div>
-                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Ananya Kulkarni</strong>
+                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Saurabh Chatterjee</strong>
                         <span style="font-size: 0.8rem; color: var(--text-muted);">Teacher &amp; Academic Incharge, Pune</span>
                     </div>
                 </div>

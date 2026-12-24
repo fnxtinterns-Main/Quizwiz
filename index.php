@@ -325,6 +325,60 @@ require_once __DIR__ . '/data/quizzes.php';
     </div>
 </section>
 
+<!-- DECEMBER 2026 CHALLENGER WINNERS SHOWCASE -->
+<section class="section" style="background: linear-gradient(135deg, #0F172A 0%, #1B2559 100%); color: #FFFFFF;">
+    <div class="container">
+        <div class="section-header" style="margin-bottom: 36px;">
+            <div class="section-eyebrow" style="background: rgba(255, 107, 0, 0.2); color: #FFA366; border-color: rgba(255, 107, 0, 0.4);">
+                <i class="fa-solid fa-crown text-orange"></i> December 2026 Challenger Winners
+            </div>
+            <h2 style="color: #FFFFFF;">Meet Our December 2026 Champions</h2>
+            <p style="color: #CBD5E1; max-width: 680px; margin: 0 auto;">
+                Congratulations to the national winners of the QuizWiz December 2026 Challenger!
+            </p>
+        </div>
+
+        <div class="hero-grid" style="align-items: center; gap: 32px;">
+            <!-- Winner Holding PS5 Photo -->
+            <div style="text-align: center;">
+                <div style="max-width: 360px; margin: 0 auto; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255, 215, 0, 0.45); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45); background: #0B0F28;">
+                    <img src="/assets/images/december-2026-winner-unnat.jpg" alt="Unnat Mehta - December 2026 Challenger 1st Prize Winner holding Sony PS5" loading="lazy" decoding="async" width="540" height="1200" style="width: 100%; height: auto; display: block;">
+                </div>
+            </div>
+
+            <!-- Winners Podium Cards -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 215, 0, 0.5); border-radius: 14px; padding: 20px; display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FBBF24, #D97706); color: #0F172A; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1st</div>
+                    <div>
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #FCD34D; letter-spacing: 0.05em;">1st Prize Winner &bull; Won Sony PS5</div>
+                        <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.2rem;">Unnat Mehta</h3>
+                        <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 8 &bull; St. Angels Public School, Greater Noida (NCR)</p>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #E2E8F0, #94A3B8); color: #0F172A; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2nd</div>
+                    <div>
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #E2E8F0; letter-spacing: 0.05em;">2nd Prize Winner</div>
+                        <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.15rem;">Aarush Pathak</h3>
+                        <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 6 &bull; Dr. J.K. Sinha Memorial International School of Learning</p>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FDBA74, #C2410C); color: #FFFFFF; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3rd</div>
+                    <div>
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #FDBA74; letter-spacing: 0.05em;">3rd Prize Winner</div>
+                        <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.15rem;">Rishika Pathak</h3>
+                        <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 10 &bull; Rajkamal Saraswati Vidya Mandir, Dhanbad</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- 6. LIVE NATIONAL LEADERBOARD -->
 <section class="section section-alt">
     <div class="container">

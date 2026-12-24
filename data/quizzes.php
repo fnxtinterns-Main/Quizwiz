@@ -4,43 +4,43 @@
  */
 
 $live_ticker_items = [
-    ['icon' => '🔬', 'text' => 'Aarav S. from DPS Delhi scored 100% in Science Explorer!'],
-    ['icon' => '⚡', 'text' => 'Rohan K. achieved 100% Accuracy in Mathematics Mastermind!'],
+    ['icon' => '🎮', 'text' => 'December 2026 Challenger 1st Prize (Sony PS5): Unnat Mehta (Class 8) — St. Angels Public School, Greater Noida (NCR)!'],
+    ['icon' => '🥈', 'text' => 'December 2026 Challenger 2nd Prize: Aarush Pathak (Class 6) — Dr. J.K. Sinha Memorial International School of Learning!'],
+    ['icon' => '🥉', 'text' => 'December 2026 Challenger 3rd Prize: Rishika Pathak (Class 10) — Rajkamal Saraswati Vidya Mandir, Dhanbad!'],
     ['icon' => '🏆', 'text' => 'National Championship Prelims Registration: 85% Slots Booked!'],
-    ['icon' => '🌟', 'text' => 'Ananya M. from Mumbai won the Junior Brainiac Award!'],
     ['icon' => '🎁', 'text' => '₹5,00,000+ in Gadgets & Scholarships up for grabs this season!']
 ];
 
 $top_champions = [
     [
         'rank' => 1,
-        'name' => 'Aarav Sharma',
+        'name' => 'Unnat Mehta',
         'class' => 'Class 8',
-        'school' => 'Delhi Public School, R.K. Puram',
-        'city' => 'New Delhi',
-        'score' => 2940,
-        'accuracy' => '99% Accuracy',
-        'title' => 'National Rank 1'
+        'school' => 'St. Angels Public School, Greater Noida',
+        'city' => 'NCR',
+        'score' => 2980,
+        'accuracy' => '1st Prize • Won PS5',
+        'title' => 'Dec 2026 1st Prize'
     ],
     [
         'rank' => 2,
-        'name' => 'Tanvi Venkatesh',
-        'class' => 'Class 5',
-        'school' => 'National Public School, Indiranagar',
-        'city' => 'Bengaluru',
-        'score' => 2880,
-        'accuracy' => '98% Accuracy',
-        'title' => 'National Rank 2'
+        'name' => 'Aarush Pathak',
+        'class' => 'Class 6',
+        'school' => 'Dr. J.K. Sinha Memorial International School of Learning',
+        'city' => 'India',
+        'score' => 2910,
+        'accuracy' => '2nd Prize Winner',
+        'title' => 'Dec 2026 2nd Prize'
     ],
     [
         'rank' => 3,
-        'name' => 'Kabir Mukherjee',
+        'name' => 'Rishika Pathak',
         'class' => 'Class 10',
-        'school' => 'South Point High School',
-        'city' => 'Kolkata',
-        'score' => 2810,
-        'accuracy' => '97% Accuracy',
-        'title' => 'National Rank 3'
+        'school' => 'Rajkamal Saraswati Vidya Mandir',
+        'city' => 'Dhanbad',
+        'score' => 2860,
+        'accuracy' => '3rd Prize Winner',
+        'title' => 'Dec 2026 3rd Prize'
     ],
     [
         'rank' => 4,

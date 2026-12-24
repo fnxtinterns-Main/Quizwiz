@@ -4,7 +4,7 @@
  */
 
 $live_ticker_items = [
-    ['icon' => '🎮', 'text' => 'December 2026 Challenger 1st Prize (Sony PS5): Unnat Mehta (Class 8) — St. Angels Public School, Greater Noida (NCR)!'],
+    ['icon' => '🎮', 'text' => 'December 2026 Challenger 1st Prize (Sony PS5): Unnat Singh Mehta (Class 7) — Ascent International School, Greater Noida, Uttar Pradesh!'],
     ['icon' => '🥈', 'text' => 'December 2026 Challenger 2nd Prize: Aarush Pathak (Class 6) — Dr. J.K. Sinha Memorial International School of Learning!'],
     ['icon' => '🥉', 'text' => 'December 2026 Challenger 3rd Prize: Rishika Pathak (Class 10) — Rajkamal Saraswati Vidya Mandir, Dhanbad!'],
     ['icon' => '🏆', 'text' => 'National Championship Prelims Registration: 85% Slots Booked!'],
@@ -14,10 +14,10 @@ $live_ticker_items = [
 $top_champions = [
     [
         'rank' => 1,
-        'name' => 'Unnat Mehta',
-        'class' => 'Class 8',
-        'school' => 'St. Angels Public School, Greater Noida',
-        'city' => 'NCR',
+        'name' => 'Unnat Singh Mehta',
+        'class' => 'Class 7',
+        'school' => 'Ascent International School, Greater Noida',
+        'city' => 'Uttar Pradesh',
         'score' => 2980,
         'accuracy' => '1st Prize • Won PS5',
         'title' => 'Dec 2026 1st Prize'

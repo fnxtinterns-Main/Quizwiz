@@ -342,7 +342,7 @@ require_once __DIR__ . '/data/quizzes.php';
             <!-- Winner Holding PS5 Photo -->
             <div style="text-align: center;">
                 <div style="max-width: 360px; margin: 0 auto; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255, 215, 0, 0.45); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45); background: #0B0F28;">
-                    <img src="/assets/images/december-2026-winner-unnat.jpg" alt="Unnat Mehta - December 2026 Challenger 1st Prize Winner holding Sony PS5" loading="lazy" decoding="async" width="540" height="1200" style="width: 100%; height: auto; display: block;">
+                    <img src="/assets/images/december-2026-winner-unnat.jpg" alt="Unnat Singh Mehta - December 2026 Challenger 1st Prize Winner holding Sony PS5" loading="lazy" decoding="async" width="540" height="1200" style="width: 100%; height: auto; display: block;">
                 </div>
             </div>
 
@@ -352,8 +352,8 @@ require_once __DIR__ . '/data/quizzes.php';
                     <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FBBF24, #D97706); color: #0F172A; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1st</div>
                     <div>
                         <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #FCD34D; letter-spacing: 0.05em;">1st Prize Winner &bull; Won Sony PS5</div>
-                        <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.2rem;">Unnat Mehta</h3>
-                        <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 8 &bull; St. Angels Public School, Greater Noida (NCR)</p>
+                        <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.2rem;">Unnat Singh Mehta</h3>
+                        <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 7 &bull; Ascent International School, Greater Noida, Uttar Pradesh</p>
                     </div>
                 </div>
 

@@ -351,7 +351,7 @@ require_once __DIR__ . '/data/quizzes.php';
                 <div style="background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 14px; padding: 20px; display: flex; align-items: center; gap: 16px;">
                     <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #38BDF8, #0284C7); color: #FFFFFF; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">💎</div>
                     <div style="flex: 1;">
-                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #7DD3FC; letter-spacing: 0.05em;">Diamond &bull; Rank 1 &bull; 285/300 pts &bull; Won Sony PS5</div>
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #7DD3FC; letter-spacing: 0.05em;">Rank 1 &bull; 285/300 pts &bull; Won Sony PS5</div>
                         <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.2rem;">Unnat Singh Mehta</h3>
                         <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 7 &bull; Ascent International School, Greater Noida, Uttar Pradesh</p>
                     </div>
@@ -360,7 +360,7 @@ require_once __DIR__ . '/data/quizzes.php';
                 <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(244, 63, 94, 0.45); border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px;">
                     <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FB7185, #BE123C); color: #FFFFFF; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">♦️</div>
                     <div style="flex: 1;">
-                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #FDA4AF; letter-spacing: 0.05em;">Ruby &bull; Rank 2 &bull; 276/300 pts &bull; 2nd Prize Winner</div>
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #FDA4AF; letter-spacing: 0.05em;">Rank 2 &bull; 276/300 pts &bull; 2nd Prize Winner</div>
                         <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.15rem;">Aarush Pathak</h3>
                         <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 6 &bull; Dr. J.K. Sinha Memorial International School of Learning</p>
                     </div>
@@ -369,7 +369,7 @@ require_once __DIR__ . '/data/quizzes.php';
                 <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px;">
                     <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #34D399, #047857); color: #FFFFFF; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">❇️</div>
                     <div style="flex: 1;">
-                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #6EE7B7; letter-spacing: 0.05em;">Emerald &bull; Rank 3 &bull; 240/300 pts &bull; 3rd Prize Winner</div>
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #6EE7B7; letter-spacing: 0.05em;">Rank 3 &bull; 240/300 pts &bull; 3rd Prize Winner</div>
                         <h3 style="color: #FFFFFF; margin: 2px 0 4px; font-size: 1.15rem;">Rishika Pathak</h3>
                         <p style="color: #CBD5E1; margin: 0; font-size: 0.9rem;">Class 10 &bull; Rajkamal Saraswati Vidya Mandir, Dhanbad</p>
                     </div>

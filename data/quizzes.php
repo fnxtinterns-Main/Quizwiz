@@ -48,8 +48,8 @@ $top_champions = [
         'class' => 'Class 6',
         'school' => 'Loyola High School',
         'city' => 'Pune',
-        'score' => 2750,
-        'accuracy' => '96% Accuracy',
+        'score' => 228,
+        'accuracy' => '92% Accuracy',
         'title' => 'National Rank 4'
     ],
     [
@@ -58,8 +58,8 @@ $top_champions = [
         'class' => 'Class 9',
         'school' => 'St. Xavier\'s School',
         'city' => 'Ranchi',
-        'score' => 2710,
-        'accuracy' => '95% Accuracy',
+        'score' => 216,
+        'accuracy' => '90% Accuracy',
         'title' => 'National Rank 5'
     ]
 ];

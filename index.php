@@ -508,13 +508,29 @@ require_once __DIR__ . '/data/quizzes.php';
                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                 </div>
                 <p style="font-style: italic; flex: 1;">
-                    "QuizWiz has been a game-changer for my daughter. The Science Explorer tests made learning outside her school curriculum exciting, and the All India leaderboard motivated her to improve every weekend."
+                    "The December Challenger quiz was super exciting and tested my speed and accuracy across every subject. Winning 1st Prize and taking home the Sony PS5 felt unreal—I can't wait for the next challenge!"
                 </p>
                 <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border-light); padding-top: 16px;">
-                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-surface); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700;">MD</div>
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-surface); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700;">UM</div>
                     <div>
-                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Meenakshi Deshmukh</strong>
-                        <span style="font-size: 0.8rem; color: var(--text-muted);">Parent of Class 5 Student, Nashik</span>
+                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Unnat Singh Mehta</strong>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">1st Prize Winner (Class 7) &bull; Greater Noida, UP</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card" style="display: flex; flex-direction: column;">
+                <div style="color: #F59E0B; margin-bottom: 12px;">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p style="font-style: italic; flex: 1;">
+                    "I loved competing in the December Challenger! The timed questions kept me on my toes and made me sharper in Science and Math. Winning 2nd Prize motivated me to aim for Rank 1 next time."
+                </p>
+                <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border-light); padding-top: 16px;">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--secondary-surface); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-weight: 700;">AP</div>
+                    <div>
+                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Aarush Pathak</strong>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">2nd Prize Winner (Class 6) &bull; Dr. J.K. Sinha Memorial School</span>
                     </div>
                 </div>
             </div>
@@ -527,26 +543,10 @@ require_once __DIR__ . '/data/quizzes.php';
                     "I was very happy to play quizzes on QuizWiz that truly challenge my intellectual level. Competing with students across India pushed me to think faster and learn beyond my textbooks!"
                 </p>
                 <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border-light); padding-top: 16px;">
-                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--secondary-surface); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-weight: 700;">SM</div>
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-surface); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700;">SM</div>
                     <div>
                         <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Sradha Suhasini Mohanty</strong>
                         <span style="font-size: 0.8rem; color: var(--text-muted);">Class 7th Student, Odisha</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-card" style="display: flex; flex-direction: column;">
-                <div style="color: #F59E0B; margin-bottom: 12px;">
-                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-                <p style="font-style: italic; flex: 1;">
-                    "As a school coordinator, we enrolled 80+ students into the QuizWiz championship. The platform is smooth, transparent, and genuinely fosters healthy academic curiosity among students."
-                </p>
-                <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border-light); padding-top: 16px;">
-                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-surface); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700;">SC</div>
-                    <div>
-                        <strong style="color: var(--primary); font-size: 0.95rem; display: block;">Saurabh Chatterjee</strong>
-                        <span style="font-size: 0.8rem; color: var(--text-muted);">Teacher &amp; Academic Incharge, Pune</span>
                     </div>
                 </div>
             </div>

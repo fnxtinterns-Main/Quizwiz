@@ -64,7 +64,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="form-card" style="border-top: 4px solid var(--secondary); display: flex; flex-direction: column;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                     <span class="quiz-difficulty-badge" style="position: static; background: var(--secondary-surface); color: var(--secondary);">Group A</span>
-                    <span style="font-weight: 700; color: var(--primary);">Classes 1 to 6</span>
+                    <span style="font-weight: 700; color: var(--primary);">Classes 1 to 5</span>
                 </div>
                 <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Junior Explorer Division</h3>
                 <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px;">
@@ -84,7 +84,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="form-card" style="border-top: 4px solid var(--primary); display: flex; flex-direction: column;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                     <span class="quiz-difficulty-badge" style="position: static; background: var(--primary-surface); color: var(--primary);">Group B</span>
-                    <span style="font-weight: 700; color: var(--primary);">Classes 7 to 12</span>
+                    <span style="font-weight: 700; color: var(--primary);">Classes 6 to 12</span>
                 </div>
                 <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Senior Scholar Division</h3>
                 <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px;">
@@ -104,7 +104,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="form-card" style="border-top: 4px solid #10B981; display: flex; flex-direction: column; background: #FAFCFF; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.08);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                     <span class="quiz-difficulty-badge" style="position: static; background: #ECFDF5; color: #047857; font-weight: 700;">Group C</span>
-                    <span style="font-weight: 700; color: #047857;">Graduates &amp; Aspirants</span>
+                    <span style="font-weight: 700; color: #047857;">12th Pass (Civil Service, Teachers, College Students, etc.)</span>
                 </div>
                 <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Civil Services &amp; Aspirants Track</h3>
                 <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px;">

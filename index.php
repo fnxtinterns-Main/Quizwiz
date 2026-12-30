@@ -165,7 +165,7 @@ require_once __DIR__ . '/data/quizzes.php';
                     </div>
                     <div class="trust-item">
                         <i class="fa-solid fa-circle-check"></i>
-                        <span>Group A (Class 1–6) &amp; Group B (Class 7–12)</span>
+                        <span>Group A (Class 1–5) &amp; Group B (Class 6–12)</span>
                     </div>
                     <div class="trust-item">
                         <i class="fa-solid fa-circle-check"></i>

@@ -83,7 +83,7 @@ require_once __DIR__ . '/includes/header.php';
                         </tr>
                         <tr style="border-bottom: 1px solid var(--border-light); background: rgba(0,0,0,0.015);">
                             <td style="padding: 12px 14px; font-weight: 600;">Class / School / City</td>
-                            <td style="padding: 12px 14px;">Allocation to proper age division (Group A: Classes 1-6 or Group B: Classes 7-12) and inter-school ranking.</td>
+                            <td style="padding: 12px 14px;">Allocation to proper age division (Group A: Classes 1-5, Group B: Classes 6-12, or Group C: 12th Pass &amp; Above) and inter-school ranking.</td>
                             <td style="padding: 12px 14px;">Legitimate Educational Purpose</td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--border-light);">

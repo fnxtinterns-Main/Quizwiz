@@ -50,8 +50,9 @@ require_once __DIR__ . '/config.php';
                         <li><a href="/privacy-policy"><i class="fa-solid fa-lock text-orange"></i> Privacy Policy</a></li>
                         <li><a href="/terms"><i class="fa-solid fa-file-contract text-orange"></i> Terms of Participation</a></li>
                         <li><a href="/refund-policy"><i class="fa-solid fa-rotate-left text-orange"></i> Refund &amp; Cancellation</a></li>
-                        <li><a href="/quizzes?group=group-a"><i class="fa-solid fa-angle-right text-orange"></i> Group A (Class 1–6)</a></li>
-                        <li><a href="/quizzes?group=group-b"><i class="fa-solid fa-angle-right text-orange"></i> Group B (Class 7–12)</a></li>
+                        <li><a href="/quizzes?group=group-a"><i class="fa-solid fa-angle-right text-orange"></i> Group A (Class 1–5)</a></li>
+                        <li><a href="/quizzes?group=group-b"><i class="fa-solid fa-angle-right text-orange"></i> Group B (Class 6–12)</a></li>
+                        <li><a href="/enroll?group=group-c"><i class="fa-solid fa-angle-right text-orange"></i> Group C (12th Pass &amp; Above)</a></li>
                     </ul>
                 </div>
 

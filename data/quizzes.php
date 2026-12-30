@@ -99,7 +99,7 @@ $quiz_categories = [
     [
         'id' => 'science-explorer',
         'title' => 'Science Explorer',
-        'group' => 'Group A (Class 1-6)',
+        'group' => 'Group A (Class 1-5)',
         'difficulty' => 'Beginner',
         'badge_color' => 'emerald',
         'questions_count' => 15,
@@ -125,7 +125,7 @@ $quiz_categories = [
     [
         'id' => 'history-trek',
         'title' => 'History Trek',
-        'group' => 'Group B (Class 7-12)',
+        'group' => 'Group B (Class 6-12)',
         'difficulty' => 'Intermediate',
         'badge_color' => 'rose',
         'questions_count' => 15,
@@ -151,7 +151,7 @@ $quiz_categories = [
     [
         'id' => 'scientific-odyssey',
         'title' => 'Scientific Odyssey',
-        'group' => 'Group B (Class 7-12)',
+        'group' => 'Group B (Class 6-12)',
         'difficulty' => 'Advanced',
         'badge_color' => 'cyan',
         'questions_count' => 20,

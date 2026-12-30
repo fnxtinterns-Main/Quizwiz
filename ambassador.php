@@ -243,7 +243,7 @@ $submission_token = bin2hex(random_bytes(32));
                 <div>
                     <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Build Your School Squad</h3>
                     <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">
-                        Mobilize peers to enroll in Group A (Classes 1–6) and Group B (Classes 7–12) for the All India Quiz Championships to represent your institution.
+                        Mobilize peers to enroll in Group A (Classes 1–5) and Group B (Classes 6–12) for the All India Quiz Championships to represent your institution.
                     </p>
                 </div>
             </div>
@@ -376,9 +376,9 @@ $submission_token = bin2hex(random_bytes(32));
                             <label class="form-label" for="paid_program">Program Track / Enrollment <span class="text-orange">*</span></label>
                             <select id="paid_program" name="paid_program" class="form-control" required>
                                 <option value="">Select your track</option>
-                                <option value="All India Quiz Championship - Group A">All India Quiz Championship - Group A (Class 1-6)</option>
-                                <option value="All India Quiz Championship - Group B">All India Quiz Championship - Group B (Class 7-12)</option>
-                                <option value="All India Quiz Championship - Group C">All India Quiz Championship - Group C (Graduates &amp; Aspirants)</option>
+                                <option value="All India Quiz Championship - Group A">All India Quiz Championship - Group A (Class 1-5)</option>
+                                <option value="All India Quiz Championship - Group B">All India Quiz Championship - Group B (Class 6-12)</option>
+                                <option value="All India Quiz Championship - Group C">All India Quiz Championship - Group C (12th Pass: Civil Service, Teachers, College Students, etc.)</option>
                                 <option value="Another QuizWiz Paid Program">Another QuizWiz Paid Program</option>
                                 <option value="Prospective Student Leader / Open Application">Prospective Student Leader / Open Application (Not enrolled yet)</option>
                             </select>

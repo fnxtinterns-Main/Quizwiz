@@ -39,15 +39,15 @@ require_once __DIR__ . '/data/quizzes.php';
             <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; border-bottom: 1.5px solid var(--border-light); padding-bottom: 16px;">
                 <button id="groupABtn" onclick="switchDailyGroup('a')" class="btn btn-primary quiz-group-toggle-btn" aria-pressed="true">
                     <i class="fa-solid fa-shapes" aria-hidden="true"></i>
-                    <span>Group A (Class 1–6)</span>
+                    <span>Group A (Class 1–5)</span>
                 </button>
                 <button id="groupBBtn" onclick="switchDailyGroup('b')" class="btn btn-outline-navy quiz-group-toggle-btn" aria-pressed="false">
                     <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                    <span>Group B (Class 7–12)</span>
+                    <span>Group B (Class 6–12)</span>
                 </button>
-                <button id="groupCBtn" onclick="switchDailyGroup('c')" class="btn btn-outline-navy quiz-group-toggle-btn" aria-pressed="false" title="Graduates and Aspirants Track: UPSC, PSC, SSC, and Defence">
+                <button id="groupCBtn" onclick="switchDailyGroup('c')" class="btn btn-outline-navy quiz-group-toggle-btn" aria-pressed="false" title="12th Pass Track: Civil Service, Teachers, College Students, etc.">
                     <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
-                    <span>Group C (Graduates &amp; Aspirants)</span>
+                    <span>Group C (12th Pass &amp; Above)</span>
                 </button>
             </div>
 
@@ -191,8 +191,8 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         const badge = document.getElementById('dailyCategoryBadge');
         const groupLabels = {
-            a: 'Junior Division (Class 1–6)',
-            b: 'Senior Division (Class 7–12)',
+            a: 'Junior Division (Class 1–5)',
+            b: 'Senior Division (Class 6–12)',
             c: 'Graduates & Aspirants Track (UPSC, PSC, SSC & Defence)'
         };
 

@@ -26,8 +26,9 @@ require_once __DIR__ . '/includes/header.php';
                 The All India Quiz Championships conducted by <strong>QuizWiz</strong> is open exclusively to students actively enrolled in recognized schools across India from <strong>Classes 1 through 12</strong>. Participants are strictly segregated into:
             </p>
             <ul style="padding-left: 20px; margin-bottom: 24px;">
-                <li><strong>Group A:</strong> Students enrolled in Classes 1 to 6.</li>
-                <li><strong>Group B:</strong> Students enrolled in Classes 7 to 12.</li>
+                <li><strong>Group A:</strong> Students enrolled in Classes 1 to 5.</li>
+                <li><strong>Group B:</strong> Students enrolled in Classes 6 to 12.</li>
+                <li><strong>Group C:</strong> 12th Pass (Civil Service, Teachers, College Students, etc.).</li>
             </ul>
 
             <h2 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 16px;">2. Fair Play &amp; Anti-Cheating Protocol</h2>

@@ -1,7 +1,7 @@
 <?php
 $current_page = 'enroll';
 $page_title = 'Student Enrollment | All India Quiz Championships';
-$page_desc = 'Enroll your child or school student in QuizWiz All India Quiz Championships. Choose between Group A (Class 1-6) and Group B (Class 7-12).';
+$page_desc = 'Enroll your child or school student in QuizWiz All India Quiz Championships. Choose between Group A (Class 1-5), Group B (Class 6-12), and Group C (12th Pass).';
 
 require_once __DIR__ . '/includes/header.php';
 
@@ -140,14 +140,14 @@ $submission_token = bin2hex(random_bytes(32));
                             <label class="form-label" for="competition_group">Competition Championship Group <span class="text-orange">*</span></label>
                             <select id="competition_group" name="competition_group" class="form-control" required>
                                 <option value="">---- Select QuizWiz Group ----</option>
-                                <option value="Group A (Class 1 to 6)" <?php echo ($preselected_group === 'group-a') ? 'selected' : ''; ?>>
-                                    Group A: Classes 1 to 6 (Junior Explorer)
+                                <option value="Group A (Class 1 to 5)" <?php echo ($preselected_group === 'group-a') ? 'selected' : ''; ?>>
+                                    Group A: Classes 1 to 5 (Junior Explorer)
                                 </option>
-                                <option value="Group B (Class 7 to 12)" <?php echo ($preselected_group === 'group-b') ? 'selected' : ''; ?>>
-                                    Group B: Classes 7 to 12 (Senior Scholar)
+                                <option value="Group B (Class 6 to 12)" <?php echo ($preselected_group === 'group-b') ? 'selected' : ''; ?>>
+                                    Group B: Classes 6 to 12 (Senior Scholar)
                                 </option>
-                                <option value="Group C (Graduates &amp; Civil Services Aspirants)" <?php echo ($preselected_group === 'group-c') ? 'selected' : ''; ?>>
-                                    Group C: Graduates &amp; Aspirants (Civil Services, UPSC, SSC, Banking &amp; Defence Track)
+                                <option value="Group C (12th Pass: Civil Service, Teachers, College Students, etc.)" <?php echo ($preselected_group === 'group-c') ? 'selected' : ''; ?>>
+                                    Group C: 12th Pass (Civil Service, Teachers, College Students, etc.)
                                 </option>
                             </select>
                             <span class="form-text">Choose the group matching your current grade or competitive examination track.</span>
@@ -188,15 +188,15 @@ $submission_token = bin2hex(random_bytes(32));
                         </li>
                         <li style="display: flex; gap: 10px;">
                             <i class="fa-solid fa-check text-orange" style="margin-top: 3px;"></i>
-                            <span><strong>Group A:</strong> Tailored for Classes 1 to 6 (Science, General Awareness, Logic, Math Basics).</span>
+                            <span><strong>Group A:</strong> Tailored for Classes 1 to 5 (Science, General Awareness, Logic, Math Basics).</span>
                         </li>
                         <li style="display: flex; gap: 10px;">
                             <i class="fa-solid fa-check text-orange" style="margin-top: 3px;"></i>
-                            <span><strong>Group B:</strong> Tailored for Classes 7 to 12 (Advanced Science, History, Current Affairs, Critical Thinking).</span>
+                            <span><strong>Group B:</strong> Tailored for Classes 6 to 12 (Advanced Science, History, Current Affairs, Critical Thinking).</span>
                         </li>
                         <li style="display: flex; gap: 10px;">
                             <i class="fa-solid fa-check text-orange" style="margin-top: 3px;"></i>
-                            <span><strong>Group C:</strong> Designed for Graduates &amp; Aspirants (UPSC CSE, State PSCs, SSC CGL, Defence, Banking, Railways &amp; CUET).</span>
+                            <span><strong>Group C:</strong> Designed for 12th Pass (Civil Service, Teachers, College Students, etc.).</span>
                         </li>
                         <li style="display: flex; gap: 10px;">
                             <i class="fa-solid fa-check text-orange" style="margin-top: 3px;"></i>

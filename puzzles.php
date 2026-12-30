@@ -49,8 +49,8 @@ require_once __DIR__ . '/includes/header.php';
             <button class="filter-tab" data-filter="math">Math &amp; Numbers</button>
             <button class="filter-tab" data-filter="logic">Lateral Thinking</button>
             <button class="filter-tab" data-filter="pattern">Code &amp; Ciphers</button>
-            <button class="filter-tab" data-filter="group-a">Junior (Class 1–6)</button>
-            <button class="filter-tab" data-filter="group-b">Senior (Class 7–12)</button>
+            <button class="filter-tab" data-filter="group-a">Junior (Class 1–5)</button>
+            <button class="filter-tab" data-filter="group-b">Senior (Class 6–12)</button>
         </div>
 
         <!-- Puzzles Grid -->
@@ -216,7 +216,7 @@ require_once __DIR__ . '/includes/header.php';
                         <span style="font-size: 0.75rem; font-weight: 700; color: #0EA5E9; background: #E0F2FE; padding: 4px 10px; border-radius: 9999px;">
                             <i class="fa-solid fa-compass"></i> Junior Explorer
                         </span>
-                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Class 1 to 6</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Class 1 to 5</span>
                     </div>
 
                     <h3 style="font-size: 1.2rem; color: var(--primary); margin-bottom: 12px;">
@@ -311,7 +311,7 @@ require_once __DIR__ . '/includes/header.php';
                         <span style="font-size: 0.75rem; font-weight: 700; color: #0D9488; background: #CCFBF1; padding: 4px 10px; border-radius: 9999px;">
                             <i class="fa-solid fa-paw"></i> Mental Math
                         </span>
-                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Class 1 to 6</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Class 1 to 5</span>
                     </div>
 
                     <h3 style="font-size: 1.2rem; color: var(--primary); margin-bottom: 12px;">

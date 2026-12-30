@@ -26,8 +26,8 @@ require_once __DIR__ . '/data/quizzes.php';
         <!-- Interactive Category Filters -->
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px;">
             <button class="btn btn-primary btn-sm quiz-filter-btn active" data-filter="all">All Quizzes</button>
-            <button class="btn btn-outline-navy btn-sm quiz-filter-btn" data-filter="Group A">Group A (Class 1–6)</button>
-            <button class="btn btn-outline-navy btn-sm quiz-filter-btn" data-filter="Group B">Group B (Class 7–12)</button>
+            <button class="btn btn-outline-navy btn-sm quiz-filter-btn" data-filter="Group A">Group A (Class 1–5)</button>
+            <button class="btn btn-outline-navy btn-sm quiz-filter-btn" data-filter="Group B">Group B (Class 6–12)</button>
             <button class="btn btn-outline-navy btn-sm quiz-filter-btn" data-filter="beginner">Beginner</button>
             <button class="btn btn-outline-navy btn-sm quiz-filter-btn" data-filter="advanced">Advanced</button>
         </div>
